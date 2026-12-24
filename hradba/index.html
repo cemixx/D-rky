@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavlova štítová hradba 2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#124a46">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Štítová hradba">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:light-dark(#f3f1ea,#121614);--ink:light-dark(#18201d,#eef0ea);--soft:light-dark(#56605b,#a9b2ad);--band:light-dark(#124a46,#0c302d);--bandink:#f3efe2;--acc:light-dark(#d93a22,#ff6a4d);--card:light-dark(#ffffff,#1c2220);--line:light-dark(#dcd8cc,#2d3532);--sea:#9cc5c4;--land:#eadcb6;--gold:#e8b63a;--won:#2f9e5b;--lost:#8a8f8c}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1}
+h1{font-size:clamp(30px,7.5vw,48px);font-weight:800}
+h2{font-size:22px;font-weight:800;margin-bottom:10px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:0 16px;cursor:pointer;font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-height:44px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--band);color:var(--bandink);padding:22px 0 16px}
+.hero p{margin:6px 0 0;opacity:.85}.how{margin-top:10px;font-size:15px}.how summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:22px;background:rgba(255,255,255,.12);font-weight:600}.how ul{margin:10px 0 0;padding-left:20px;text-align:left;opacity:.92}.how li{margin:4px 0}.hero .wrap{text-align:center}.hero h1,.hero>.wrap>p,#bt{text-align:center}.bar{justify-content:center}
+#task{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.1);font-size:17px}
+#task b{color:var(--gold)}
+#scene{display:block;width:100%;height:auto;margin-top:14px;border-radius:14px}#scene[hidden]{display:none}
+#banSv{display:block;width:min(260px,75%);height:auto;margin:0 auto 6px}
+#banT2{font-family:Cinzel,serif;font-weight:800;font-size:clamp(28px,8vw,44px);line-height:1.1}
+#ban .sw,#ban .hd{transform-box:view-box}#ban .hd{transform-origin:100px 150px}
+#ban .sw{transform-origin:351px -201px;transform:rotate(25deg);animation:sw 2.4s infinite}
+#ban .hd{animation:hd 2.4s infinite}
+#ban .st{opacity:0;animation:st 2.4s infinite}
+#ban.lost #banT{animation:l1 2.4s infinite}#ban.lost #banT2{animation:l2 2.4s infinite}
+@keyframes sw{0%{transform:rotate(25deg);animation-timing-function:cubic-bezier(.6,0,1,1)}10%{transform:rotate(0)}13%{transform:rotate(1deg);animation-timing-function:ease-out}25%{transform:rotate(25deg);animation-timing-function:cubic-bezier(.6,0,1,1)}40%{transform:rotate(0)}43%{transform:rotate(1deg);animation-timing-function:ease-out}55%,100%{transform:rotate(25deg)}}
+@keyframes hd{0%,9.5%,18%,39.5%,48%,100%{transform:none}11%{transform:translate(-7px,12px) rotate(-7deg)}13%{transform:translate(4px,6px) rotate(3deg)}41%{transform:translate(7px,12px) rotate(7deg)}43%{transform:translate(-4px,6px) rotate(-3deg)}}
+@keyframes st{0%,9.5%,20%,39.5%,50%,100%{opacity:0}10%,40%{opacity:1}}
+@keyframes l1{0%,9%{opacity:0;transform:scale(1.5)}13%,100%{opacity:1;transform:none}}
+@keyframes l2{0%,39%{opacity:0;transform:scale(1.5)}43%,100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#ban .sw{transform:rotate(0)}}
+#ban{margin-top:14px;padding:22px 16px;border-radius:16px;text-align:center;background:var(--gold);color:#18201d}#ban.lost{background:#3a3f3d;color:#eef0ea}#ban p{margin:0}#banT{font-family:Cinzel,serif;font-weight:800;font-size:clamp(28px,8vw,44px);line-height:1.1}#banS{margin:8px 0 14px!important}#ban button{background:#18201d;color:#fff;border:0}@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}#ban:not([hidden]){animation:pop .5s ease-out}#ban.lost{background:#2a2f2d}
+#bt{font-family:Cinzel,serif;font-weight:800;font-size:20px;margin-top:14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bar button{background:transparent;color:var(--bandink);border-color:rgba(255,255,255,.35)}
+</style>
+<header class="hero">
+<div class="wrap">
+<h1>Pavlova štítová hradba 2027</h1>
+<details class="how"><summary>Jak to funguje</summary><ul>
+<li>Každý klik zatlačí nepřítele o půl metru.</li>
+<li>Nepřítel tě každý den zatlačí zpátky. Každý meč obtížnosti znamená 5 metrů denně: ⚔ 5 m, ⚔⚔ 10 m, ⚔⚔⚔ 15 m…</li>
+<li>Jeho tlak se odečte až na konci dne, dnešní kliky máš celé k dobru.</li>
+<li>Dotlačíš ho do cíle a vyhraješ. Zatlačí tě k táboru a prohraješ, bitvu ale můžeš kdykoliv zkusit znovu.</li>
+<li>Klik z kolen se počítá jako 0,75 klasického, klik o lavičku jako 0,65.</li>
+<li>Vyhraj všechny bitvy jednoho tažení a získáš jeho trofej. Čína se odemkne, až získáš 3 trofeje.</li>
+<li>Zápisy jsou jen v tomhle telefonu, občas si udělej zálohu (dole na stránce).</li>
+</ul></details>
+<div id="task"></div>
+<div id="bt"></div>
+<svg id="scene" viewBox="0 0 360 190" role="img" aria-label="Bitevní pole: tvoje štítová hradba vlevo, nepřítel vpravo, milníky krajiny po cestě"></svg>
+<div id="ban" hidden><svg id="banSv" viewBox="-10 -40 220 230" aria-hidden="true"></svg><p id="banT"></p><p id="banT2"></p><p id="banS"></p><button type="button" id="banX">Pokračovat</button></div>
+<div class="bar"><button type="button" id="giveup" hidden>Vzdát bitvu</button></div>
+</div>
+</header>
+
+<style>
+.log{padding:22px 0 8px;text-align:center}.log .row{justify-content:center}.log .lab{align-items:center}.log .primary{flex:0 1 360px;margin:0 auto}
+.row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.lab{display:flex;flex-direction:column;font-size:13px;color:var(--soft);gap:4px}
+.count{display:flex;align-items:center;gap:8px}
+.count input{width:96px;text-align:center;font-size:28px;font-weight:700}
+.count button{width:52px;padding:0;font-size:24px}
+#wind{width:110px}
+.primary{background:var(--acc);border-color:var(--acc);color:#fff;flex:1 1 160px}
+#msg{min-height:24px;font-weight:600;color:var(--acc);margin:10px 0 0}
+.note{font-size:13px;color:var(--soft)}
+.note a{color:inherit}
+</style>
+<section class="wrap log">
+<h2>Zapsat kliky</h2>
+<div class="row">
+<label class="lab" for="eDate">Den<input type="date" id="eDate"></label>
+<div class="count"><button type="button" id="minus" aria-label="O jeden méně">−</button><input type="number" id="eN" min="0" max="500" value="20" inputmode="numeric" aria-label="Počet kliků"><button type="button" id="plus" aria-label="O jeden víc">+</button></div>
+<label class="lab" for="eT">Druh<select id="eT"></select></label>
+</div>
+
+<div class="row" style="margin-top:12px"><button type="button" class="primary" id="save">Uložit kliky</button></div>
+<p id="msg" aria-live="polite"></p>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:8px 16px 18px;max-width:760px;margin:0 auto}
+.stats div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.stats b{display:block;font-family:Cinzel,serif;font-size:28px;line-height:1.1}
+.stats span{font-size:13px;color:var(--soft)}
+@media(min-width:620px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section class="stats" aria-live="polite">
+<div><b id="sN">0</b><span>kliků celkem</span></div>
+<div><b id="sW">0</b><span>vyhraných bitev</span></div>
+<div><b id="sS">0</b><span>dní v řadě s kliky</span></div>
+<div><b id="sJ">0</b><span>kJ vykonané práce</span></div>
+</section>
+
+<style>
+.mapw{padding:8px 0 18px}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button[aria-pressed=true]{background:var(--band);color:var(--bandink);border-color:var(--band)}
+#map{display:block;width:100%;height:auto;border-radius:14px;background:var(--sea);touch-action:manipulation}
+#map .pin{cursor:pointer}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#det{margin-top:14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px}
+#det h3{font-size:22px}
+#det .meta{font-size:14px;color:var(--soft);margin:4px 0 8px}
+#det .sides{font-size:15px;margin:6px 0}
+#det ol{margin:8px 0;padding-left:20px;font-size:15px}
+#det .fact{border-left:4px solid var(--gold);padding:4px 0 4px 12px;margin:10px 0;font-size:15px}
+.dif{color:var(--acc);letter-spacing:2px}
+.blist{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.blist button{width:100%;text-align:left;padding:8px 10px;font-weight:500;font-size:14px;line-height:1.3;display:flex;flex-direction:column;align-items:flex-start}
+.blist button small{color:var(--soft)}
+.blist .gh{grid-column:1/-1;font-family:Cinzel,serif;font-weight:800;font-size:17px;margin-top:10px;display:flex;align-items:center;gap:8px}.blist .gh i{width:14px;height:14px;border-radius:50%;background:var(--gc)}.blist .gh small{font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:var(--soft)}
+.blist .won{border-color:var(--won)}.blist .cur{border-color:var(--acc);border-width:2.5px}.blist .lost{border-style:dashed}
+</style>
+<style>
+.tro{padding:4px 0 14px}.tro ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.tro li{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;font-size:13px;line-height:1.25}
+.tro li svg{display:block;width:52px;height:52px;margin:0 auto 6px;filter:grayscale(1);opacity:.35}
+.tro li.got{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}.tro li.got svg{filter:none;opacity:1}
+.tro li b{display:block;font-size:14px}.tro li small{color:var(--soft)}
+</style>
+<section class="wrap tro"><h2>Trofeje</h2><ul id="trl"></ul></section>
+<section class="wrap mapw">
+<h2>Mapa tažení</h2>
+<div class="tabs"><button type="button" data-m="eu" aria-pressed="true">Evropa a Svatá země</button><button type="button" data-m="cn" aria-pressed="false">Čína</button></div>
+<svg id="map" viewBox="0 0 360 260" role="img" aria-label="Mapa s bitvami. Klepni na bitvu pro podrobnosti."></svg>
+<div class="legend"><span>Barva tečky = tažení</span><span>⚔ probíhá</span><span>♛ vyhráno</span><span>bílá vlajka = prohráno</span></div>
+<div id="det"></div>
+<ul class="blist" id="blist"></ul>
+</section>
+
+<style>
+.hist{padding:6px 0 18px}
+.hist ul{list-style:none;margin:0;padding:0}
+.hist li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.hist li span{flex:1}
+.hist li button{min-height:40px;padding:0 12px;font-size:14px}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+textarea{width:100%;min-height:80px;margin-top:8px;font-size:13px}
+footer{padding:26px 0 44px;text-align:center;color:var(--soft)}
+footer q{display:block;font-size:30px;color:var(--acc);font-weight:700;quotes:none}
+</style>
+<section class="wrap hist">
+<h2>Zápisy</h2>
+<ul id="hl"></ul>
+<p class="note" id="he">Zatím žádné kliky. Vyber si na mapě první bitvu a do toho.</p>
+<button type="button" id="undo" hidden>Vrátit smazání</button>
+</section>
+<section class="wrap">
+<details>
+<summary>Nastavení</summary>
+<div class="set">
+<label class="lab" for="sKg">Tvoje váha (kg)<input type="number" id="sKg" min="40" max="250" inputmode="numeric"></label>
+</div>
+</details>
+<details>
+<summary>Záloha</summary>
+<p class="note">Zápisy se ukládají jen v tomhle telefonu a prohlížeči. Občas si zálohu zkopíruj někam do zpráv.</p>
+<div class="row"><button type="button" id="copy">Zkopírovat zálohu</button><button type="button" id="restore">Obnovit ze zálohy</button><button type="button" id="wipe">Začít od nuly</button></div>
+<textarea id="bk" aria-label="Text zálohy" placeholder="Sem vlož text zálohy a stiskni Obnovit"></textarea>
+<p id="bmsg" class="note" aria-live="polite"></p>
+</details>
+</section>
+<footer class="wrap"><q>加油！</q>jiā yóu, do toho!</footer>
+
+<script>
+window.echarts={registerMap:(n,g)=>{window.__world=g}};
+</script>
+<script>
+{
+const K='pavel-kliky-v2';
+const $=i=>document.getElementById(i);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const today=ymd(new Date());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=0)=>Number(n).toLocaleString('cs-CZ',{maximumFractionDigits:d});
+const STEP=0.5;
+const TYPES=[['k','klasický',1],['z','z kolen',.75],['l','o lavičku',.65]];
+const tf=t=>(TYPES.find(x=>x[0]===t)||TYPES[0])[2];
+const LEN=[0,40,80,120,160,200],PW=[0,.5,1,1.5,2,2.5];/* počet mečů = desítky kliků nepřítele za den */
+
+/* bitvy: ms = [podíl délky, název, ikona] */
+const B=[
+{id:'termopyly',ps:'persian',es:'hoplite',n:'Thermopyly',y:'480 př. n. l.',m:'eu',lat:38.8,lon:22.54,dif:3,me:'Peršané krále Xerxa',en:'Řekové a Sparťané krále Leónida',pc:'#7b3fa0',ec:'#c0392b',t:'#c9b77d',
+ms:[[.25,'Úzká pobřežní soutěska','pass'],[.5,'Fócká zeď','wall'],[.75,'Horská stezka Anopaia','hill'],[1,'Pahorek Kolónos','hill']],
+h:'Asi sedm tisíc Řeků tři dny drželo úzký průchod mezi horami a mořem proti obrovské perské armádě. Pak místní muž ukázal Peršanům horskou stezku do týla Řeků. Leónidás se svými Sparťany a spojenci zůstal a padl.',f:'Řecké falangy se v boji doslova přetlačovaly štíty proti štítům. Řekové tomu říkali othismos, „tlačenice“. Přesně to teď děláš ty.'},
+{id:'kanny',ps:'legion',es:'punic',n:'Kanny',y:'216 př. n. l.',m:'eu',lat:41.31,lon:16.13,dif:5,me:'Římské legie',en:'Hannibalova armáda',pc:'#b22222',ec:'#3c6e8f',t:'#cdbb84',
+ms:[[.25,'Břeh řeky Aufidus','river'],[.5,'Prašná pláň','field'],[.75,'Galští a hispánští pěšáci','camp'],[1,'Kartáginská jízda','tent']],
+h:'Hannibal nechal střed své linie ustupovat, až se Římané vklínili dovnitř. Pak je z boků sevřela africká pěchota a zezadu jízda. Kanny jsou dodnes nejslavnějším obklíčením v dějinách.',f:'Podle Livia foukal ten den horký vítr a hnal Římanům prach do očí.'},
+{id:'zama',ps:'legion',es:'punic',n:'Zama',y:'202 př. n. l.',m:'eu',lat:36.3,lon:9.4,dif:2,me:'Scipio a římské legie',en:'Hannibal a jeho sloni',pc:'#b22222',ec:'#3c6e8f',t:'#d8bf86',
+ms:[[.2,'Útok válečných slonů','elephant'],[.45,'Uličky mezi manipuly','camp'],[.75,'Hannibalovi veteráni z Itálie','tent'],[1,'Návrat Massinissovy jízdy','field']],
+h:'Scipio poprvé porazil Hannibala na africké půdě a ukončil druhou punskou válku. Na slony vymyslel trik: nechal mezi oddíly volné uličky, kterými rozběsnění sloni proběhli bez škody.',f:'Hannibal měl u Zamy přes 80 válečných slonů.'},
+{id:'alesie',ps:'gaul',es:'legion',n:'Alesie',y:'52 př. n. l.',m:'eu',lat:47.54,lon:4.5,dif:3,me:'Galové Vercingetoriga',en:'Caesarovy legie',pc:'#2e7d4f',ec:'#b22222',t:'#9fb86a',
+ms:[[.2,'Jámy s kůly zvané lilie','stakes'],[.45,'Příkopy s vodou','river'],[.75,'Římský val s věžemi','wall'],[1,'Prolomené obležení','camp']],
+h:'Caesar obklíčil Vercingetoriga v hradišti Alesie dvěma prstenci opevnění, jedním dovnitř a druhým ven proti galské pomocné armádě. Galové útočili zevnitř i zvenku, ale valy vydržely a Vercingetorix se vzdal.',f:'Římané jámám se zahrocenými kůly říkali lilie, protože shora vypadaly jako květy. Popsal je sám Caesar.'},
+{id:'teutoburg',ps:'legion',es:'german',n:'Teutoburský les',y:'9 n. l.',m:'eu',lat:52.41,lon:8.13,dif:3,me:'Varovy legie',en:'Germáni náčelníka Arminia',pc:'#b22222',ec:'#6b4f2a',t:'#5f8a4a',
+ms:[[.25,'Bažiny','marsh'],[.5,'Hustý les','forest'],[.75,'Úzká cesta pod kopcem','hill'],[1,'Germánský val z drnů','wall']],
+h:'Arminius, kterého vychovali Římané, vlákal tři legie do lesů a bažin. Na úzké cestě je Germáni napadali ze zálohy celé dny. Řím pak už nikdy neovládl území za Rýnem.',f:'Archeologové u Kalkriese našli val z drnů, za kterým se Germáni kryli, a tisíce kousků římské výzbroje.'},
+{id:'milvius',ps:'legion',es:'legion',n:'Milvijský most',y:'312',m:'eu',lat:41.94,lon:12.47,dif:1,me:'Konstantin Veliký',en:'Maxentiova armáda',pc:'#c8a02a',ec:'#7b3fa0',t:'#a9b86e',
+ms:[[.3,'Červené skály Saxa Rubra','hill'],[.65,'Via Flaminia','field'],[1,'Pontonový most přes Tiberu','bridge']],
+h:'Konstantin zatlačil Maxentia zpět k Tibeře. Pontonový most se pod ustupujícími zhroutil a Maxentius utonul. Konstantin se stal pánem Říma a brzy povolil křesťanství.',f:'Podle tradice viděl Konstantin před bitvou znamení kříže se slovy „V tomto znamení zvítězíš“.'},
+{id:'katalaun',ps:'legion',es:'hun',n:'Katalaunská pole',y:'451',m:'eu',lat:48.6,lon:4.2,dif:2,me:'Aetius, Římané a Vizigóti',en:'Hunové krále Attily',pc:'#b22222',ec:'#8a5a2b',t:'#b9b770',
+ms:[[.3,'Pláně Champagne','field'],[.6,'Hřbet nad bojištěm','hill'],[1,'Attilova vozová hradba','wagons']],
+h:'Spojené římské a germánské vojsko zastavilo Attilu v Galii. Obě strany bojovaly o hřbet nad bojištěm. Attila se pak stáhl za kruh svých vozů a nakonec odtáhl.',f:'Kronikář Jordanes píše, že Attila si za vozy nechal připravit hranici ze sedel, aby ho nezajali živého.'},
+{id:'poitiers',ps:'frank',es:'saracen',n:'Poitiers',y:'732',m:'eu',lat:46.73,lon:.4,dif:1,me:'Frankové Karla Martela',en:'Umajjovské vojsko',pc:'#2b5aa8',ec:'#2e7d4f',t:'#8fb062',
+ms:[[.3,'Lesy u římské silnice','forest'],[.65,'Římská silnice','field'],[1,'Ležení s kořistí','tent']],
+h:'Franská pěchota stála v sevřeném šiku a odrážela útoky jízdy. Velitel Abd ar-Rahmán padl a jeho vojsko v noci odtáhlo.',f:'Jedna kronika z té doby píše, že Frankové stáli „jako zeď, pevní jako ledovec“. Taková štítová hradba je i tvůj vzor.'},
+{id:'roncesvalles',ps:'frank',es:'saracen',n:'Roncesvalles',y:'778',m:'eu',lat:43.01,lon:-1.32,dif:1,me:'Roland a zadní voj Karla Velikého',en:'Saracéni krále Marsilia (podle Písně o Rolandovi)',pc:'#2b5aa8',ec:'#2e7d4f',t:'#9db07a',
+ms:[[.25,'Průsmyk v Pyrenejích','pass'],[.5,'Skalní soutěsky','hill'],[.75,'Roh Olifant zatroubí','horn'],[1,'Francie na obzoru','field']],
+h:'Píseň o Rolandovi vypráví, jak hrabě Roland se zadním vojem čelil přesile Saracénů. Troubit na roh pro pomoc začal až v poslední chvíli. Tady dostaneš šanci dopadnout lépe než on.',f:'Ve skutečnosti zadní voj v průsmyku přepadli Baskové. Saracény z nich udělala až Píseň o Rolandovi, sepsaná asi o 300 let později.'},
+{id:'stamford',ps:'saxon',es:'viking',n:'Stamford Bridge',y:'1066',m:'eu',lat:53.99,lon:-.91,dif:1,me:'Anglosasové krále Harolda',en:'Vikingové Haralda Hardrady',pc:'#c0392b',ec:'#34495e',t:'#86b05c',
+ms:[[.3,'Řeka Derwent','river'],[.6,'Úzký most','bridge'],[1,'Vikinská štítová hradba','ships']],
+h:'Harold překvapil Vikingy rychlým pochodem z jihu. Mnozí byli bez zbroje, kterou nechali u lodí. Harald Hardrada padl a vikinský věk v Anglii tím skončil.',f:'Podle kroniky držel most dlouho jediný vikinský válečník se sekerou, než ho někdo zespodu probodl kopím.'},
+{id:'pariz',ps:'viking',es:'frank',n:'Obležení Paříže',y:'885',m:'eu',lat:48.85,lon:2.35,dif:3,me:'Vikingové jarla Siegfrieda',en:'Pařížané hraběte Oda',pc:'#2b5aa8',ec:'#c0392b',t:'#8fb062',
+ms:[[.25,'Seina plná lodí','ships'],[.5,'Opevněný most','bridge'],[.75,'Věž u mostu','tower'],[1,'Ostrov Cité','city']],
+h:'Stovky vikinských lodí připluly po Seině k Paříži, tehdy jen opevněnému ostrovu s mosty. Hrabě Odo se bránil skoro rok. Císař Karel Tlustý nakonec Vikingům zaplatil a nechal je plout dál do Burgundska. Odo se později stal králem.',f:'Mnich Abbo, který obležení zažil, napsal o 700 lodích. Nejspíš silně přeháněl, ale Vikingů bylo opravdu mnoho.'},
+{id:'edington',ps:'saxon',es:'viking',n:'Edington',y:'878',m:'eu',lat:51.28,lon:-2.1,dif:2,me:'Alfréd Veliký',en:'Dánové krále Guthruma',pc:'#2b5aa8',ec:'#c0392b',t:'#86b05c',
+ms:[[.25,'Bažiny u Athelney','marsh'],[.5,'Egbertův kámen','stone'],[.75,'Hřbet u Edingtonu','hill'],[1,'Pevnost Chippenham','wall']],
+h:'Dánové v zimě přepadli Alfréda a ten se musel schovávat v bažinách. Na jaře shromáždil vojsko, porazil Guthruma u Edingtonu a oblehl ho. Guthrum se dal pokřtít a Anglie se rozdělila mezi Sasy a Dány.',f:'Podle legendy se Alfréd schovával u jedné selky a nechal jí připálit placky, protože myslel na válku.'},
+{id:'maldon',ps:'viking',es:'saxon',n:'Maldon',y:'991',m:'eu',lat:51.73,lon:.68,dif:1,me:'Vikingové',en:'Anglosasové ealdormana Byrhtnotha',pc:'#2b5aa8',ec:'#c0392b',t:'#86b05c',
+ms:[[.3,'Ostrov Northey','sea'],[.65,'Hráz při odlivu','bridge'],[1,'Byrhtnothova štítová hradba','wall']],
+h:'Vikingové stáli na ostrůvku, ze kterého vedla jen úzká hráz. Byrhtnoth je z hrdosti nechal přejít na pevninu, aby bojovali čestně, a padl. Anglie pak Vikingům poprvé zaplatila velké výkupné.',f:'O bitvě se dochovala staroanglická báseň. Byrhtnothovo rozhodnutí nazývá ofermod, přílišná pýcha.'},
+{id:'clontarf',ps:'irish',es:'viking',n:'Clontarf',y:'1014',m:'eu',lat:53.36,lon:-6.22,dif:2,me:'Irové krále Briana Boru',en:'Dublinští Vikingové a jejich spojenci',pc:'#2b5aa8',ec:'#c0392b',t:'#86b05c',
+ms:[[.3,'Pole u Clontarfu','field'],[.65,'Řeka Tolka','river'],[1,'Vikinské lodě v zálivu','ships']],
+h:'Na Velký pátek porazilo irské vojsko krále Briana Boru dublinské Vikingy a jejich spojence z Orknejí i Leinsteru. Vikinská moc v Irsku tím skončila.',f:'Sám starý král Brian v bitvě nebojoval, modlil se ve stanu. Tam ho zabil prchající Viking.'},
+{id:'stiklestad',ps:'viking',es:'peasant',n:'Stiklestad',y:'1030',m:'eu',lat:63.8,lon:11.56,dif:3,me:'Král Olaf Haraldsson',en:'Norské selské vojsko',pc:'#2b5aa8',ec:'#c0392b',t:'#7a9a5a',
+ms:[[.3,'Údolí Verdal','hill'],[.65,'Statek Stiklestad','city'],[1,'Selský šik','camp']],
+h:'Olaf se vrátil z vyhnanství získat zpět norský trůn, ale proti němu stálo početné vojsko sedláků a velmožů. Olaf padl. Brzy nato ho začali uctívat jako svatého.',f:'Svatý Olaf se stal patronem Norska a jeho hrob v Trondheimu byl jedním z největších poutních míst severu.'},
+{id:'gaza',ps:'crusader',es:'saracen',arn:1,n:'Obrana Gazy',y:'1170',m:'eu',lat:31.5,lon:34.46,dif:1,me:'Templáři v pevnosti Gaza',en:'Saladinova armáda',pc:'#2b5aa8',ec:'#c0392b',t:'#d3bf8a',
+ms:[[.3,'Pobřežní duny','field'],[.65,'Hradby města','wall'],[1,'Templářská citadela','tower']],
+h:'V prosinci 1170 zaútočil Saladin na Gazu. Město vyplenil, ale templářská citadela odolala a Saladin odtáhl.',f:'V románech Jana Guilloua je Arn Magnusson mistrem templářské pevnosti v Gaze.'},
+{id:'lena',ps:'norman',es:'norman',n:'Lena',y:'1208',m:'eu',lat:58.17,lon:13.55,dif:3,me:'Král Erik Knutsson',en:'Sverker II. s dánským vojskem',pc:'#2b5aa8',ec:'#c0392b',t:'#86b05c',
+ms:[[.3,'Lesy Västergötlandu','forest'],[.65,'Pláň u Leny','field'],[1,'Dánský tábor','tent']],
+h:'Sesazený švédský král Sverker II. se vrátil s velkým dánským vojskem. Erik Knutsson ho u Leny porazil a Sverker uprchl zpět do Dánska.',f:'Dánské ztráty byly tak velké, že o bitvě vznikla smutná lidová píseň.'},
+{id:'gestilren',ps:'norman',es:'norman',arn:1,n:'Gestilren',y:'1210',m:'eu',lat:58.35,lon:13.75,dif:2,me:'Vojsko krále Erika (v románu mu velí Arn)',en:'Sverker II. a jeho věrní',pc:'#2b5aa8',ec:'#c0392b',t:'#86b05c',
+ms:[[.3,'Kopce Västergötlandu','hill'],[.65,'Bojiště u Gestilren','field'],[1,'Sverkerův šik','camp']],
+h:'Sverker II. se pokusil vrátit na trůn podruhé. U Gestilren ho Erikovo vojsko porazilo a Sverker padl. Erik pak vládl Švédsku až do smrti.',f:'Ve třetím románu Jana Guilloua velí Arn Magnusson u Gestilren vojsku krále Erika a bitva je vrcholem celé knihy.'},
+{id:'addecimum',ps:'byzant',es:'german',n:'Ad Decimum',y:'533',m:'eu',lat:36.75,lon:10.2,dif:1,me:'Belisar a byzantská armáda',en:'Vandalové krále Gelimera',pc:'#2b5aa8',ec:'#c0392b',t:'#d8bf86',
+ms:[[.3,'Pobřežní cesta','field'],[.65,'Desátý milník','stone'],[1,'Brány Kartága','wall']],
+h:'Belisar se vylodil v Africe, aby Byzanc získala zpět bývalé římské provincie. U desátého milníku před Kartágem porazil Vandaly a druhý den vstoupil do města.',f:'Podle historika Prokopia snědl Belisar v Kartágu hostinu, kterou si Gelimer nechal připravit na oslavu svého vítězství.'},
+{id:'dara',ps:'byzant',es:'sasanian',n:'Dara',y:'530',m:'eu',lat:37.18,lon:40.95,dif:2,me:'Belisar a byzantská armáda',en:'Sásánovští Peršané',pc:'#2b5aa8',ec:'#c0392b',t:'#cdbb84',
+ms:[[.3,'Příkopy před pevností','river'],[.65,'Pahorek s ukrytými Heruly','hill'],[1,'Perské ležení','tent']],
+h:'Mladý Belisar nechal před pevností Dara vykopat soustavu příkopů a s menší armádou odrazil Peršany. Bylo to jeho první velké vítězství.',f:'Před bitvou se podle Prokopia utkal byzantský lázeňský Andreas s perskými vyzyvateli a dva z nich porazil.'},
+{id:'carihrad717',ps:'byzant',es:'saracen',n:'Obležení Cařihradu',y:'717',m:'eu',lat:41.01,lon:28.95,dif:1,me:'Císař Lev III.',en:'Umajjovská armáda a loďstvo',pc:'#2b5aa8',ec:'#c0392b',t:'#a9b86e',
+ms:[[.3,'Theodosiovy hradby','wall'],[.65,'Řecký oheň v Bosporu','fire'],[1,'Ležení před hradbami','tent']],
+h:'Arabové oblehli Cařihrad z pevniny i z moře. Řecký oheň zničil jejich lodě, krutá zima a útoky Bulharů dokonaly zbytek a obléhání po roce skončilo.',f:'Složení řeckého ohně bylo přísně tajné a dodnes ho přesně neznáme.'},
+{id:'kleidion',ps:'byzant',es:'rus',n:'Kleidion',y:'1014',m:'eu',lat:41.35,lon:23.0,dif:2,me:'Císař Basileios II.',en:'Bulhaři cara Samuela',pc:'#2b5aa8',ec:'#c0392b',t:'#9db07a',
+ms:[[.3,'Dřevěná hradba v soutěsce','wall'],[.65,'Obchvat přes hory','pass'],[1,'Prolomený průsmyk','field']],
+h:'Bulhaři zatarasili horský průsmyk dřevěnou hradbou. Část byzantského vojska ji obešla přes hory a udeřila zezadu. Bulharská říše se pak už nevzpamatovala.',f:'Basileios II. dostal přezdívku Bulharobijce.'},
+{id:'levounion',ps:'byzant',es:'hun',n:'Levounion',y:'1091',m:'eu',lat:40.9,lon:26.3,dif:1,me:'Císař Alexios I. Komnenos',en:'Pečeněgové',pc:'#2b5aa8',ec:'#c0392b',t:'#a9b86e',
+ms:[[.3,'Řeka Hebros','river'],[.65,'Pahorek Levounion','hill'],[1,'Pečeněžský vozový tábor','wagons']],
+h:'Alexios se spojil s kočovnými Kumány a společně Pečeněhy, kteří ohrožovali samotný Cařihrad, drtivě porazili.',f:'Válku popsala Alexiova dcera Anna Komnena v Alexiadě. Je to jedno z prvních velkých dějepisných děl, která napsala žena.'},
+{id:'jarmuk',ps:'byzant',es:'saracen',n:'Jarmúk',y:'636',m:'eu',lat:32.8,lon:35.95,dif:3,me:'Byzantská armáda císaře Herakleia',en:'Arabové Chálida ibn al-Valída',pc:'#2b5aa8',ec:'#c0392b',t:'#cfb56f',
+ms:[[.3,'Pláně nad řekou Jarmúk','field'],[.65,'Strmé rokle','pass'],[1,'Arabské ležení','tent']],
+h:'Několikadenní bitva, ve které arabské vojsko porazilo velkou byzantskou armádu. Byzanc ztratila Sýrii i Svatou zemi.',f:'Císař Herakleios se podle tradice se Sýrií rozloučil slovy: „Sbohem, Sýrie, krásná země nepříteli.“'},
+{id:'manzikert',ps:'byzant',es:'mongol',n:'Mantzikert',y:'1071',m:'eu',lat:39.14,lon:42.54,dif:3,me:'Císař Romanos IV. Diogenes',en:'Seldžukové sultána Alp Arslana',pc:'#2b5aa8',ec:'#c0392b',t:'#c2b27a',
+ms:[[.3,'Arménská náhorní plošina','field'],[.65,'Předstíraný ústup Turků','camp'],[1,'Sultánův tábor','tent']],
+h:'Seldžučtí jízdní lučištníci vlákali byzantskou armádu do pasti a císař Romanos padl do zajetí. Malá Asie se otevřela Turkům.',f:'Alp Arslan se zajatého císaře zeptal, co by udělal on na jeho místě. Romanos přiznal, že by ho dal zbičovat. Sultán ho přesto propustil.'},
+{id:'carihrad1453',ps:'byzant',es:'saracen',n:'Pád Cařihradu',y:'1453',m:'eu',lat:41.03,lon:28.93,dif:4,me:'Císař Konstantin XI.',en:'Osmanové sultána Mehmeda II.',pc:'#2b5aa8',ec:'#c0392b',t:'#a9b86e',
+ms:[[.25,'Obří děla','tower'],[.5,'Řetěz přes Zlatý roh','sea'],[.75,'Lodě tažené po souši','ships'],[1,'Theodosiovy hradby','wall']],
+h:'Mehmed II. obléhal Cařihrad obřími děly a nechal přetáhnout lodě po souši do zálivu Zlatý roh. Poslední císař Konstantin XI. padl na hradbách a Byzantská říše po tisíci letech zanikla. Historicky prohra, ty máš šanci to otočit.',f:'Konstantinovo tělo se nikdy s jistotou nenašlo. Legenda říká, že zkameněl a jednou se vrátí.'},
+{id:'hastings',ps:'norman',es:'saxon',n:'Hastings',y:'1066',m:'eu',lat:50.91,lon:.49,dif:2,me:'Normané Viléma Dobyvatele',en:'Anglosaská štítová hradba krále Harolda',pc:'#2b5aa8',ec:'#c0392b',t:'#86b05c',
+ms:[[.2,'Podmáčené úpatí','marsh'],[.45,'Svah Senlac','hill'],[.75,'Štítová hradba huskarlů','wall'],[1,'Haroldova korouhev s drakem','flag']],
+h:'Jen tři týdny po Stamford Bridge stála Haroldova štítová hradba na hřebeni kopce. Normané ji celý den nemohli prolomit, dokud část Angličanů nevyběhla za předstíraným ústupem. Harold padl a Anglie připadla Vilémovi.',f:'Celou bitvu zachycuje Tapiserie z Bayeux, vyšívaný pás dlouhý asi 70 metrů.'},
+{id:'dorylaion',ps:'crusader',es:'saracen',n:'Dorylaion',y:'1097',m:'eu',lat:39.8,lon:30.5,dif:2,me:'Křižáci první výpravy',en:'Seldžucký sultán Kilič Arslan',pc:'#d0d0d0',ec:'#2e7d4f',t:'#c2b27a',
+ms:[[.3,'Tábor u bažiny','marsh'],[.65,'Mračna tureckých lučištníků','camp'],[1,'Příjezd posil a kopce','hill']],
+h:'Turci přepadli předvoj křižáků vedený Bohemundem. Křižáci se drželi u svého tábora celé dopoledne, dokud nedorazila druhá část vojska a Turky nezahnala.',f:'Bohemund prý svým mužům nakázal: „Dnes, budete-li věřit, budete všichni bohatí.“'},
+{id:'jeruzalem',ps:'crusader',es:'saracen',n:'Jeruzalém',y:'1099',m:'eu',lat:31.78,lon:35.23,dif:2,me:'Křižáci Godefroye z Bouillonu',en:'Fátimovská posádka',pc:'#d0d0d0',ec:'#2e7d4f',t:'#d3bf8a',
+ms:[[.25,'Olivová hora','hill'],[.5,'Příkopy pod hradbami','river'],[.75,'Obléhací věž','tower'],[1,'Hradby Jeruzaléma','wall']],
+h:'Po letech pochodu stanuli křižáci před Jeruzalémem. Postavili obléhací věže a 15. července 1099 se z věže Godefroye z Bouillonu dostali na hradby.',f:'Před útokem obešli křižáci bosí v procesí kolem hradeb, podobně jako Izraelité kolem Jericha.'},
+{id:'montgisard',ps:'crusader',es:'saracen',n:'Montgisard',y:'1177',m:'eu',lat:31.9,lon:34.87,dif:1,me:'Malomocný král Balduin IV.',en:'Saladinova armáda',pc:'#d0d0d0',ec:'#e0b030',t:'#cdbb84',
+ms:[[.3,'Askalon','wall'],[.65,'Pobřežní pláň u Ramly','field'],[1,'Saladinův tábor','tent']],
+h:'Šestnáctiletý jeruzalémský král Balduin IV., těžce nemocný leprou, vyrazil s malým vojskem a templáři proti Saladinovi. Zaskočil jeho rozptýlenou armádu a drtivě zvítězil.',f:'Saladin prý z bojiště unikl jen díky rychlému velbloudu. V románu Jana Guilloua rozhodne bitvu Arn z Gothie překvapivým útokem v husté mlze.',arn:1},
+{id:'hattin',ps:'crusader',es:'saracen',n:'Hattín',y:'1187',m:'eu',lat:32.8,lon:35.45,dif:4,me:'Křižáci Jeruzalémského království',en:'Saladinova armáda',pc:'#d0d0d0',ec:'#e0b030',t:'#cfb56f',
+ms:[[.2,'Prameny u Sefforie','river'],[.45,'Vyprahlá plošina','field'],[.7,'Kouř z hořící trávy','fire'],[.85,'Rohy Hattínu','hill'],[1,'Galilejské jezero','sea']],
+h:'Křižáci opustili prameny a v létě táhli bez vody přes vyprahlou plošinu. Saladin je obklíčil, zapálil suchou trávu a vyčerpané vojsko u dvou vrchů zvaných Rohy Hattínu zničil. Brzy nato padl i Jeruzalém. Historicky tu křižáci prohráli, ty můžeš dějiny přepsat.',f:'Saladin zajal krále Guye i Svatý kříž, nejcennější relikvii království. V románu je tu Arn z Gothie těžce zraněn a léčí se v Saladinově nemocnici.',arn:1},
+{id:'arsuf',ps:'crusader',es:'saracen',n:'Arsuf',y:'1191',m:'eu',lat:32.2,lon:34.82,dif:2,me:'Richard Lví srdce',en:'Saladinova armáda',pc:'#c0392b',ec:'#e0b030',t:'#cdbb84',
+ms:[[.3,'Pochod podél pobřeží','sea'],[.65,'Les u Arsufu','forest'],[1,'Sady a zahrady Arsufu','tree']],
+h:'Richard vedl křižáky v sevřené koloně podél moře a Saladinovi lučištníci je celé dny obtěžovali. U Arsufu johanité nevydrželi a zaútočili dřív, Richard ale útok strhl do velkého vítězství.',f:'Pěšáci v plstěných kabátcích měli prý z tureckých šípů trčících ze zad vzhled ježků, a pochodovali dál.'},
+{id:'cudske',ps:'rus',es:'teutonic',n:'Čudské jezero',y:'1242',m:'eu',lat:58.7,lon:27.4,dif:1,me:'Novgorodci Alexandra Něvského',en:'Livonští rytíři Řádu',pc:'#c0392b',ec:'#eeeeee',t:'#e8eef2',
+ms:[[.3,'Břeh jezera','field'],[.6,'Zamrzlá hladina','ice'],[.85,'Havraní kámen','stone'],[1,'Protější břeh','forest']],
+h:'Na zamrzlém jezeře porazil novgorodský kníže Alexandr Něvský vojsko livonské větve německých rytířů a zastavil jejich tažení na východ.',f:'Slavná scéna, jak se pod rytíři prolomí led, pochází hlavně z filmu Sergeje Ejzenštejna z roku 1938. Kroniky o ní mlčí.'},
+{id:'grunwald',ps:'knight',es:'teutonic',n:'Grunwald',y:'1410',m:'eu',lat:53.48,lon:20.12,dif:2,me:'Poláci a Litevci',en:'Řád německých rytířů',pc:'#c0392b',ec:'#eeeeee',t:'#8fb062',
+ms:[[.25,'Lesy','forest'],[.5,'Vesnice Grunwald a Stębark','city'],[.75,'Pahorky','hill'],[1,'Ležení Řádu','tent']],
+h:'Jedna z největších bitev středověké Evropy. Polsko-litevské vojsko krále Vladislava Jagella porazilo Řád německých rytířů a velmistr Ulrich von Jungingen padl.',f:'Před bitvou poslal velmistr králi dva meče s posměškem, ať mu pomohou do boje. Meče se staly polskými korunovačními klenoty.'},
+{id:'bouvines',ps:'knight',es:'knight',n:'Bouvines',y:'1214',m:'eu',lat:50.58,lon:3.22,dif:2,me:'Francouzi krále Filipa II. Augusta',en:'Císař Ota IV. a spojenci',pc:'#2b5aa8',ec:'#333333',t:'#8fb062',
+ms:[[.3,'Most přes Marque','bridge'],[.65,'Široká pláň','field'],[1,'Císařská orlice na voze','flag']],
+h:'Filip II. porazil koalici císaře Oty IV., anglického krále Jana a vlámských hrabat. Francie se stala nejsilnějším královstvím západní Evropy.',f:'Ota měl na voze vztyčenou zlatou orlici. Francouzi ji ukořistili a polámanou ukázali králi.'},
+{id:'krescak',ps:'knight',es:'archer',n:'Kresčak',y:'1346',m:'eu',lat:50.25,lon:1.88,dif:3,me:'Francouzští rytíři a Jan Lucemburský',en:'Angličtí lučištníci Eduarda III.',pc:'#2b5aa8',ec:'#c0392b',t:'#8fb062',
+ms:[[.25,'Údolí','field'],[.55,'Svah pod Angličany','hill'],[.8,'Větrný mlýn','windmill'],[1,'Anglické postavení','stakes']],
+h:'Francouzští rytíři útočili do kopce proti anglickým lučištníkům a byli rozstříleni. Padl tu i slepý český král Jan Lucemburský, který se nechal přivázat ke koním svých rytířů a vjel do boje.',f:'Eduard III. řídil bitvu od větrného mlýna. Prý tu Angličané poprvé použili i malá děla.'},
+{id:'azincourt',ps:'knight',es:'archer',n:'Azincourt',y:'1415',m:'eu',lat:50.46,lon:2.14,dif:3,me:'Francouzská šlechta',en:'Angličané Jindřicha V.',pc:'#2b5aa8',ec:'#c0392b',t:'#7a6a4a',
+ms:[[.25,'Rozbahněná zoraná pole','mud'],[.5,'Mezi lesy Azincourt a Tramecourt','forest'],[.75,'Kůly lučištníků','stakes'],[1,'Anglická linie','camp']],
+h:'Na rozbahněném poli mezi dvěma lesy uvízli těžkooděnci v bahně a anglické šípy je kosily. Malé vyčerpané vojsko Jindřicha V. zvítězilo nad mnohem větší francouzskou armádou.',f:'Bitvu proslavil Shakespeare v Jindřichovi V. projevem o „hrstce bratrů“.'},
+{id:'orleans',ps:'knight',es:'knight',n:'Orléans',y:'1429',m:'eu',lat:47.9,lon:1.91,dif:1,me:'Johanka z Arku',en:'Angličané obléhající Orléans',pc:'#2b5aa8',ec:'#c0392b',t:'#8fb062',
+ms:[[.3,'Bastila Saint-Loup','tower'],[.65,'Řeka Loira','river'],[1,'Pevnost Les Tourelles na mostě','bridge']],
+h:'Sedmnáctiletá Johanka z Arku přijela s posilami a za devět dní obléhání Orléans skončilo. Rozhodl útok na Les Tourelles, pevnost na mostě přes Loiru.',f:'Johanku při útoku zasáhl šíp do ramene. Nechala si ho vytáhnout a vrátila se do boje.'},
+{id:'sudomer',ps:'hussite',es:'knight',n:'Sudoměř',y:'1420',m:'eu',lat:49.29,lon:14.55,dif:1,me:'Husité Jana Žižky',en:'Železní páni',pc:'#c0392b',ec:'#555555',t:'#8fb062',
+ms:[[.3,'Hráz rybníka Škaredý','pond'],[.65,'Vozy na hrázi','wagons'],[1,'Soumrak nad bojištěm','field']],
+h:'Asi 400 husitů s dvanácti vozy se na hrázi rybníka ubránilo zhruba dvou tisícům jezdců. Byla to první velká Žižkova bitva.',f:'Žižka využil vypuštěný rybník: v bahnitém dně se těžká jízda bořila a nemohla vozy obejít.'},
+{id:'vitkov',ps:'hussite',es:'crusader',n:'Vítkov',y:'1420',m:'eu',lat:50.09,lon:14.45,dif:2,me:'Žižkovi husité',en:'Křížová výprava krále Zikmunda',pc:'#c0392b',ec:'#e0b030',t:'#8fb062',
+ms:[[.3,'Vinice pod vrchem','tree'],[.65,'Hřbet Vítkova','hill'],[1,'Dřevěný srub a Praha','wall']],
+h:'Na vrchu Vítkov nad Prahou zadržela hrstka obránců útok křižáků, dokud nepřišel Žižka s posilami. Křížová výprava se pak rozpadla.',f:'Podle Vítkova se jmenuje pražská čtvrť Žižkov a stojí na něm jedna z největších jezdeckých soch na světě.'},
+{id:'lipany',ps:'knight',es:'hussite',n:'Lipany',y:'1434',m:'eu',lat:50.0,lon:14.97,dif:3,me:'Panská jednota',en:'Táborité a sirotci ve vozové hradbě',pc:'#2b5aa8',ec:'#c0392b',t:'#8fb062',
+ms:[[.25,'Pahorky u Lipan','hill'],[.5,'Vozová hradba','wagons'],[.75,'Předstíraný ústup','field'],[1,'Otevřená vozba','camp']],
+h:'Proti vozové hradbě radikálních husitů stála jednota umírněných husitů a katolíků. Předstíraným ústupem vylákali táborské vojsko z vozů a porazili ho. Husitské války tím prakticky skončily.',f:'Vozová hradba byla tak obávaná, že ji Lipany porazily jen lstí, ne silou.'},
+{id:'slavkov',ps:'napoleon',es:'napoleon',n:'Slavkov',y:'1805',m:'eu',lat:49.13,lon:16.76,dif:4,me:'Ruská a rakouská armáda (vyrážíš od Olomouce)',en:'Napoleonova Grande Armée',pc:'#2e7d4f',ec:'#2b5aa8',t:'#c9d4cf',
+ms:[[.2,'Pochod z Olomouce','city'],[.45,'Vrch Santon','hill'],[.75,'Prackův kopec','hill'],[1,'Zamrzlé rybníky','ice']],
+h:'Bitva tří císařů. Napoleon nechal spojence obsadit Prackův kopec a zaútočit na své slabé pravé křídlo. Pak udeřil do jejich oslabeného středu a zvítězil. Historicky spojenci prohráli, ty jim můžeš pomoct.',f:'Před bitvou sídlili ruský car Alexandr I. a rakouský císař František I. v Olomouci. Spojenecká armáda odsud vyrazila.'},
+{id:'changping',ps:'chinese',es:'chinese',n:'Čchang-pching',y:'260 př. n. l.',m:'cn',lat:35.8,lon:112.9,dif:3,me:'Vojsko státu Čao',en:'Armáda státu Čchin',pc:'#2e7d4f',ec:'#222222',t:'#c4a46a',
+ms:[[.25,'Řeka Tan','river'],[.5,'Horská údolí','hill'],[.75,'Opevněné valy','wall'],[1,'Prolomené obklíčení','camp']],
+h:'Zkušený generál Lien Pchu dlouho držel opevnění. Čao ho ale nahradilo mladým Čao Kchuoem, který znal válku hlavně z knih. Ten zaútočil a čchinský generál Paj Čchi jeho armádu obklíčil. Čchin byl pak na cestě sjednotit Čínu.',f:'Z Čao Kchuoa se stalo přísloví o „vedení války na papíře“, tedy o teoretikovi bez praxe.'},
+{id:'gaixia',ps:'chinese',es:'chinese',n:'Kaj-sia',y:'202 př. n. l.',m:'cn',lat:33.5,lon:117.6,dif:2,me:'Liou Pang, budoucí císař Chan',en:'Siang Jü, král Čchu',pc:'#c0392b',ec:'#222222',t:'#a9b86e',
+ms:[[.3,'Hradby Kaj-sia','wall'],[.65,'Noc čchuských písní','camp'],[1,'Řeka Wu','river']],
+h:'Liou Pang obklíčil svého rivala Siang Jüa. V noci nechal vojáky zpívat písně z Čchu, Siang Jüovy domoviny, a jeho muži uvěřili, že je všechno ztraceno. Liou Pang pak založil dynastii Chan.',f:'Odtud pochází čínské rčení 四面楚歌, „ze všech stran čchuské písně“, tedy když je člověk obklíčený bez naděje.'},
+{id:'rudeutesy',ps:'chinese',es:'chinese',n:'Rudé útesy',y:'208',m:'cn',lat:29.9,lon:113.6,dif:2,me:'Sun Čchüan a Liou Pej',en:'Flotila Cchao Cchaa',pc:'#c0392b',ec:'#2b5aa8',t:'#8fb062',
+ms:[[.25,'Řeka Jang-c’','river'],[.5,'Spoutané lodě','ships'],[.75,'Jihovýchodní vítr','wind'],[1,'Hořící flotila','fire']],
+h:'Obrovské vojsko Cchao Cchaa stálo na Jang-c’ a jeho lodě byly spoutané k sobě. Spojenci proti nim poslali zapálené lodě a vítr rozhnal oheň po celé flotile. Čína se pak rozdělila na Tři říše.',f:'V románu Příběhy Tří říší vítr přivolá rádce Ču-ke Liang. Je to jedna z nejslavnějších scén čínské literatury.'},
+{id:'fej',ps:'chinese',es:'chinese',n:'Řeka Fej',y:'383',m:'cn',lat:32.6,lon:116.8,dif:1,me:'Východní Ťin',en:'Fu Ťienova armáda Čchin',pc:'#2b5aa8',ec:'#222222',t:'#8fb062',
+ms:[[.35,'Řeka Fej','river'],[.7,'Ustupující šiky','camp'],[1,'Panika a útěk','field']],
+h:'Fu Ťien chtěl s obrovským vojskem dobýt jih. Ťinové ho požádali, ať ustoupí od řeky, aby mohli přejít. Ústup se ale změnil v paniku a obří armáda se rozpadla.',f:'Prchající vojáci se prý báli i šumění větru a křiku jeřábů. Odtud čínské rčení 风声鹤唳, „šum větru a křik jeřábů“.'},
+{id:'talas',ps:'chinese',es:'saracen',n:'Talas',y:'751',m:'cn',lat:42.5,lon:72.2,dif:3,me:'Tchangská armáda Kao Sien-č’',en:'Abbásovský chalífát',pc:'#c0392b',ec:'#222222',t:'#c2b27a',
+ms:[[.3,'Stepi Střední Asie','field'],[.65,'Řeka Talas','river'],[1,'Zrada Karluků','camp']],
+h:'Jediná velká bitva mezi čínskou říší Tchang a arabským chalífátem. Uprostřed bitvy přeběhli turečtí Karlukové na stranu Arabů a Tchangové prohráli.',f:'Podle legendy naučili zajatí Číňané Araby vyrábět papír. Papírna v Samarkandu pak proslavila celý islámský svět.'},
+{id:'tumu',ps:'chinese',es:'mongol',n:'Tchu-mu',y:'1449',m:'cn',lat:40.4,lon:115.6,dif:3,me:'Mingská armáda',en:'Ojratští Mongolové Esen-tajšiho',pc:'#c0392b',ec:'#8a5a2b',t:'#c4a46a',
+ms:[[.25,'Velká zeď','wall'],[.5,'Průsmyk Ťü-jung','pass'],[.75,'Pevnůstka Tchu-mu bez vody','tower'],[1,'Mongolské ležení','tent']],
+h:'Mladý mingský císař se na radu eunucha vypravil sám proti Mongolům. Vojsko uvízlo u pevnůstky Tchu-mu bez vody a bylo zničeno, císaře Mongolové zajali. Číňané pak začali stavět Velkou zeď v podobě, jak ji známe dnes.',f:'Zajatý císař se po roce vrátil a o několik let později znovu usedl na trůn.'}
+];
+B.forEach(b=>{b.pc='#2b5aa8';b.ec='#c0392b';b.L=LEN[b.dif];b.pw=PW[b.dif];b.buf=Math.round(15+b.L*.15)});
+
+const DEF={kg:100,defw:10,log:[],wind:{},res:{},cur:null};
+let S=JSON.parse(JSON.stringify(DEF)),mem=true;
+try{const r=localStorage.getItem(K);if(r){const d=JSON.parse(r);if(d&&Array.isArray(d.log))S=Object.assign(S,d)}}catch(e){mem=false}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){mem=false}};
+const ENEMY=10;/* střední armáda: 10 m = 20 kliků za den */
+const wOf=()=>ENEMY;
+const ts=e=>e.ts||parseInt(e.id,36)||0;
+const counts=e=>S.cur&&(e.d>S.cur.d0||(e.d===S.cur.d0&&ts(e)>=(S.cur.t0||0)));
+const pushOf=d=>S.log.filter(e=>e.d===d&&counts(e)).reduce((a,e)=>a+e.n*tf(e.t),0)*STEP;
+let undoItem=null,mapV='eu',sel=null;
+
+/* trofeje */
+const TI={
+antika:'<circle cx="26" cy="26" r="24" fill="#2e7d4f"/><path d="M26 44c-10-4-15-14-13-26M26 44c10-4 15-14 13-26" fill="none" stroke="#e8b63a" stroke-width="3"/>'+[0,1,2,3].map(i=>`<ellipse cx="${15-i*0.4}" cy="${38-i*7}" rx="4" ry="2" transform="rotate(-50 ${15-i*.4} ${38-i*7})" fill="#e8b63a"/><ellipse cx="${37+i*.4}" cy="${38-i*7}" rx="4" ry="2" transform="rotate(50 ${37+i*.4} ${38-i*7})" fill="#e8b63a"/>`).join(''),
+francie:'<circle cx="26" cy="26" r="24" fill="#2b5aa8"/><path d="M26 10c-5 6-5 12 0 18c5-6 5-12 0-18zM26 28c-6-6-14-4-12 3c2 5 7 3 8 0M26 28c6-6 14-4 12 3c-2 5-7 3-8 0M18 32h16M26 28v14" fill="#e8b63a" stroke="#e8b63a" stroke-width="2" stroke-linejoin="round"/>',
+sever:'<circle cx="26" cy="26" r="24" fill="#34495e"/><path d="M18 42l16-30" stroke="#a0702f" stroke-width="4" stroke-linecap="round"/><path d="M30 12q12 2 12 14q-6-2-10-2z" fill="#cfd4d8" stroke="#2b2622"/>',
+svatazeme:'<circle cx="26" cy="26" r="24" fill="#f3efe2"/><path d="M26 12v28M12 26h28" stroke="#c0392b" stroke-width="6"/>'+[[16,16],[36,16],[16,36],[36,36]].map(([x,y])=>`<path d="M${x} ${y-4}v8M${x-4} ${y}h8" stroke="#c0392b" stroke-width="2.4"/>`).join(''),
+rytiri:'<circle cx="26" cy="26" r="24" fill="#eeeeee"/><path d="M26 10v32M10 26h32" stroke="#111" stroke-width="7"/><path d="M26 10v32M10 26h32" stroke="#e8b63a" stroke-width="1.5"/>',
+byzanc:'<circle cx="26" cy="26" r="24" fill="#7b3fa0"/><path d="M26 42V10h6a7 7 0 0 1 0 14h-6M16 18l20 16M36 18L16 34" fill="none" stroke="#e8b63a" stroke-width="3.5"/>',
+cesko:'<circle cx="26" cy="26" r="24" fill="#c0392b"/><path d="M15 13q11 22 22 0zM26 24v12M18 38h16" fill="#e8b63a" stroke="#e8b63a" stroke-width="3" stroke-linejoin="round"/>',
+cina:'<circle cx="26" cy="26" r="24" fill="#c0392b"/><text x="26" y="36" text-anchor="middle" font-size="28" font-weight="700" fill="#e8b63a" font-family="sans-serif">龙</text>',
+arn:'<circle cx="26" cy="26" r="24" fill="#f3efe2"/><path d="M14 12h24v14q0 12-12 16q-12-4-12-16z" fill="#fff" stroke="#2b2622" stroke-width="1.5"/><path d="M26 16v22M17 25h18" stroke="#c0392b" stroke-width="4"/>'};
+const TR=[
+{k:'antika',n:'Vavřín antiky',ids:['termopyly','kanny','zama','alesie','teutoburg','milvius','katalaun']},
+{k:'francie',n:'Francouzská lilie',ids:['poitiers','roncesvalles','bouvines','krescak','azincourt','orleans']},
+{k:'sever',n:'Sekera severu',ids:['stamford','hastings','pariz','edington','maldon','clontarf','stiklestad']},
+{k:'svatazeme',n:'Kříž Svaté země',ids:['dorylaion','jeruzalem','gaza','montgisard','hattin','arsuf']},
+{k:'rytiri',n:'Rytířský kříž',ids:['cudske','grunwald','lena','gestilren']},
+{k:'byzanc',n:'Byzantský kristogram',ids:['addecimum','dara','carihrad717','kleidion','levounion','jarmuk','manzikert','carihrad1453']},
+{k:'cesko',n:'Husitský kalich',ids:['sudomer','vitkov','lipany','slavkov']},
+{k:'cina',n:'Čínský drak',ids:['changping','gaixia','rudeutesy','fej','talas','tumu']},
+{k:'arn',n:'Arnova cesta',ids:['gaza','montgisard','hattin','gestilren']}];
+const MK=(st,x,y)=>{const r=MK0(st,x,y);return r?`<g transform="translate(${x+5} ${y-7}) scale(1.3) translate(${-(x+5)} ${-(y-7)})" pointer-events="none">${r}</g>`:''};
+const MK0=(st,x,y)=>{const X=x+5,Y=y-7;
+if(st==='won')return `<path d="M${X-6} ${Y+3}l1.5-7 3 3.5 1.5-5 1.5 5 3-3.5 1.5 7z" fill="#f2c230" stroke="#6b4a10" stroke-width=".8" stroke-linejoin="round"/>`;
+if(st==='lost')return `<path d="M${X-3} ${Y+6}v-14" stroke="#4a3a2a" stroke-width="1.2"/><path d="M${X-2.5} ${Y-8}h9l-2 2 2 1.5-2.5 1 1.5 2h-8z" fill="#f4f1ea" stroke="#555" stroke-width=".6"/>`;
+if(st==='cur')return `<path d="M${X-5} ${Y+4}l10-10M${X+5} ${Y+4}l-10-10" stroke="#e8edf0" stroke-width="2.2" stroke-linecap="round"/><path d="M${X-5} ${Y+4}l10-10M${X+5} ${Y+4}l-10-10" stroke="#555" stroke-width=".7"/><path d="M${X-6} ${Y+1}l3 3M${X+6} ${Y+1}l-3 3" stroke="#8a5a2b" stroke-width="2"/>`;
+return ''};
+const GC={antika:'#7b3fa0',francie:'#2b5aa8',sever:'#16808a',svatazeme:'#8a5a2b',rytiri:'#333333',byzanc:'#b0306a',cesko:'#e07b1f',cina:'#9b1c1c'};
+const GN={antika:'Antika',francie:'Francie',sever:'Sever',svatazeme:'Svatá země',rytiri:'Rytíři severu',byzanc:'Byzanc',cesko:'České země',cina:'Čína'};
+const grp=id=>TR.find(t=>t.k!=='arn'&&t.ids.includes(id));
+const won=id=>S.res[id]&&S.res[id].st==='won';
+const CN_NEED=3;
+const trophyCount=()=>TR.filter(t=>t.ids.every(won)).length;
+const cnLocked=()=>trophyCount()<CN_NEED&&!B.some(b=>b.m==='cn'&&(won(b.id)||(S.cur&&S.cur.id===b.id)));
+function trophies(){$('trl').innerHTML=TR.map(t=>{const g=t.ids.filter(won).length,got=g===t.ids.length;return `<li class="${got?'got':''}"><svg viewBox="0 0 52 52" aria-hidden="true">${TI[t.k]}</svg><b>${esc(t.n)}</b><small>${got?'získáno':g+' z '+t.ids.length}</small></li>`}).join('')}
+
+/* průběh aktuální bitvy */
+function sim(){
+if(!S.cur)return null;const b=B.find(x=>x.id===S.cur.id);if(!b)return null;
+let pos=0,d=S.cur.d0,res=null,safe=0;
+while(d<=today&&safe++<2000){pos+=pushOf(d);if(pos>=b.L){res={st:'won',d};pos=b.L;break}
+if(d<today){pos-=wOf(d)*b.pw;if(pos<=-b.buf){res={st:'lost',d};pos=-b.buf;break}}d=addD(d,1)}
+return{b,pos,res}}
+function settle(){const s=sim();if(s&&s.res){const r=S.res[s.b.id]||{w:0,l:0};if(s.res.st==='won'){r.w++;r.st='won'}else{r.l++;if(r.st!=='won')r.st='lost'}r.d=s.res.d;S.res[s.b.id]=r;S.cur=null;save();return{b:s.b,st:s.res.st}}return null}
+
+/* ikony krajiny: x střed, y zem, s měřítko */
+const IC={
+river:(x,y)=>`<path d="M${x-14} ${y+1}q7-5 14 0t14 0" fill="none" stroke="#3a86b8" stroke-width="5" stroke-linecap="round"/>`,
+pond:(x,y)=>`<ellipse cx="${x}" cy="${y+2}" rx="17" ry="4" fill="#3a86b8"/><rect x="${x-19}" y="${y-3}" width="38" height="4" rx="2" fill="#8a6b45"/>`,
+sea:(x,y)=>`<path d="M${x-16} ${y}h32v3h-32z" fill="#2f78a8"/><path d="M${x-14} ${y-3}q3-3 6 0t6 0t6 0t6 0" fill="none" stroke="#2f78a8" stroke-width="2"/>`,
+bridge:(x,y)=>`<path d="M${x-16} ${y+2}q16-16 32 0" fill="none" stroke="#8a6b45" stroke-width="4"/><path d="M${x-16} ${y+2}h32" stroke="#3a86b8" stroke-width="4"/>`,
+hill:(x,y)=>`<path d="M${x-20} ${y}q20-26 40 0z" fill="#6f8f4e" stroke="#2b2622" stroke-width="1"/>`,
+pass:(x,y)=>`<path d="M${x-22} ${y}l8-24 8 14 6-6 6 8 8-14 8 22z" fill="#8a8f8c" stroke="#2b2622" stroke-width="1"/><path d="M${x-14} ${y-24}l3 6h-6zM${x+14} ${y-22}l3 6h-6z" fill="#fff"/>`,
+forest:(x,y)=>[-12,0,12].map((o,i)=>`<path d="M${x+o-8} ${y}l8-${20+i%2*6}l8 ${20+i%2*6}z" fill="#2f6b3a" stroke="#1b3d22" stroke-width="1"/>`).join(''),
+tree:(x,y)=>[-9,9].map(o=>`<rect x="${x+o-1.5}" y="${y-8}" width="3" height="8" fill="#6b4a2b"/><circle cx="${x+o}" cy="${y-12}" r="7" fill="#4f9a45"/>`).join(''),
+marsh:(x,y)=>`<ellipse cx="${x}" cy="${y+2}" rx="18" ry="3.5" fill="#5f7b5a"/>`+[-10,-4,3,10].map(o=>`<path d="M${x+o} ${y}v-9" stroke="#4d6b2e" stroke-width="1.5"/>`).join(''),
+mud:(x,y)=>`<ellipse cx="${x}" cy="${y+1}" rx="20" ry="4" fill="#6b4f30"/>`,
+field:(x,y)=>`<path d="M${x-16} ${y}h32" stroke="#c9a74a" stroke-width="4"/>`+[-12,-6,0,6,12].map(o=>`<path d="M${x+o} ${y}v-7" stroke="#c9a74a" stroke-width="1.5"/>`).join(''),
+wall:(x,y)=>`<path d="M${x-16} ${y}v-20h5v4h4v-4h5v4h4v-4h5v4h4v-4h5v20z" fill="#b8aa8e" stroke="#2b2622" stroke-width="1"/>`,
+tower:(x,y)=>`<rect x="${x-7}" y="${y-30}" width="14" height="30" fill="#a98a5c" stroke="#2b2622" stroke-width="1"/><path d="M${x-9} ${y-30}l9-8 9 8z" fill="#8a3b2a"/>`,
+stakes:(x,y)=>[-12,-6,0,6,12].map(o=>`<path d="M${x+o-2} ${y}l${2+4} -12l1 12z" fill="#8a6b45" stroke="#2b2622" stroke-width=".8"/>`).join(''),
+camp:(x,y)=>[-10,6].map(o=>`<path d="M${x+o-8} ${y}l8-13 8 13z" fill="#e8dcc0" stroke="#2b2622" stroke-width="1"/>`).join(''),
+tent:(x,y)=>`<path d="M${x-14} ${y}l14-20 14 20z" fill="#c0392b" stroke="#2b2622" stroke-width="1"/><path d="M${x} ${y-20}v-8l7 3-7 3" fill="#e8b63a" stroke="#2b2622" stroke-width=".8"/>`,
+wagons:(x,y)=>[-11,8].map(o=>`<rect x="${x+o-8}" y="${y-11}" width="16" height="8" fill="#8a6b45" stroke="#2b2622" stroke-width="1"/><circle cx="${x+o-4}" cy="${y-2}" r="2.5" fill="#3b2a1a"/><circle cx="${x+o+4}" cy="${y-2}" r="2.5" fill="#3b2a1a"/>`).join(''),
+ships:(x,y)=>`<path d="M${x-16} ${y-4}q16 8 32 0l-4 4h-24z" fill="#6b4a2b" stroke="#2b2622" stroke-width="1"/><path d="M${x} ${y-4}v-18" stroke="#2b2622"/><path d="M${x+1} ${y-21}h9v11h-9z" fill="#e8dcc0" stroke="#2b2622" stroke-width=".8"/>`,
+elephant:(x,y)=>`<ellipse cx="${x}" cy="${y-10}" rx="11" ry="7" fill="#8f8f8f" stroke="#2b2622" stroke-width="1"/><path d="M${x-7} ${y-4}v4M${x+5} ${y-4}v4" stroke="#8f8f8f" stroke-width="4"/><path d="M${x-11} ${y-12}q-5 4-3 10" fill="none" stroke="#8f8f8f" stroke-width="3"/>`,
+ice:(x,y)=>`<path d="M${x-18} ${y}h36v3h-36z" fill="#cfe8f2"/><path d="M${x-8} ${y}l4 2-3 1M${x+6} ${y}l-3 2 4 1" stroke="#7aa9c0" fill="none"/>`,
+stone:(x,y)=>`<path d="M${x-10} ${y}q-2-12 8-14q10 2 8 14z" fill="#6b6b6b" stroke="#2b2622" stroke-width="1"/>`,
+city:(x,y)=>[-12,0,12].map((o,i)=>`<rect x="${x+o-5}" y="${y-12-i%2*4}" width="10" height="${12+i%2*4}" fill="#e8dcc0" stroke="#2b2622" stroke-width=".8"/><path d="M${x+o-6} ${y-12-i%2*4}l6-6 6 6z" fill="#b5523a"/>`).join(''),
+fire:(x,y)=>`<path d="M${x-8} ${y}q-4-10 4-18q-1 8 4 9q2-6 0-11q10 8 6 20z" fill="#f08a24"/><path d="M${x-3} ${y}q-1-6 3-9q1 5 4 5q0 3-1 4z" fill="#ffd23f"/>`,
+wind:(x,y)=>`<path d="M${x-16} ${y-14}h20q6 0 6-5t-5-4M${x-16} ${y-7}h26q6 0 6 5t-5 4" fill="none" stroke="#7aa9c0" stroke-width="2.5" stroke-linecap="round"/>`,
+horn:(x,y)=>`<path d="M${x-12} ${y-14}q12 10 24-6l2 8q-14 8-26 0z" fill="#e8dcc0" stroke="#2b2622" stroke-width="1"/>`,
+flag:(x,y)=>`<path d="M${x} ${y}v-30" stroke="#2b2622" stroke-width="1.5"/><path d="M${x+1} ${y-30}h14l-4 6 4 6h-14z" fill="#e8b63a" stroke="#2b2622" stroke-width=".8"/>`,
+windmill:(x,y)=>`<path d="M${x-6} ${y}l2-18h8l2 18z" fill="#e8dcc0" stroke="#2b2622" stroke-width="1"/><path d="M${x} ${y-16}l-12-10M${x} ${y-16}l12-10M${x} ${y-16}l-10 10M${x} ${y-16}l10 10" stroke="#6b4a2b" stroke-width="2.5"/>`
+};
+
+/* vzhled armád: štít, přilba, zbraň, znak */
+const ST={
+hoplite:{sh:'round',he:'crest',wp:'spear',em:'lambda'},persian:{sh:'wicker',he:'cap',wp:'spear'},legion:{sh:'scutum',he:'roman',wp:'pilum'},
+punic:{sh:'oval',he:'cone',wp:'spear'},gaul:{sh:'hex',he:'hair',wp:'sword'},german:{sh:'hex',he:'hair',wp:'spear'},hun:{sh:'small',he:'fur',wp:'bow'},
+frank:{sh:'round',he:'cone',wp:'spear',em:'boss'},saracen:{sh:'small',he:'turban',wp:'spear'},viking:{sh:'round',he:'nasal',wp:'axe',em:'boss'},
+saxon:{sh:'round',he:'nasal',wp:'spear',em:'boss'},norman:{sh:'kite',he:'nasal',wp:'spear'},crusader:{sh:'kite',he:'great',wp:'sword',em:'cross'},
+rus:{sh:'kite',he:'spike',wp:'spear'},teutonic:{sh:'heater',he:'great',wp:'sword',em:'bcross'},knight:{sh:'heater',he:'bascinet',wp:'sword',em:'bend'},
+archer:{sh:'none',he:'kettle',wp:'bow'},hussite:{sh:'pavise',he:'kettle',wp:'flail',em:'chalice'},napoleon:{sh:'none',he:'shako',wp:'musket'},
+byzant:{sh:'kite',he:'cone',wp:'spear',em:'chirho'},sasanian:{sh:'round',he:'spike',wp:'spear'},irish:{sh:'round',he:'hair',wp:'axe',em:'boss'},peasant:{sh:'small',he:'hair',wp:'pike'},
+chinese:{sh:'rect',he:'tassel',wp:'halberd'},mongol:{sh:'small',he:'fur',wp:'bow'}};
+const OL1='stroke="#2b2622" stroke-width=".8"';
+function shield(t,c,y,col,em){let s='';
+const E=()=>em==='cross'?`<path d="M${c} ${y-8}v18M${c-5} ${y-2}h10" stroke="#fff" stroke-width="2.2"/>`:em==='bcross'?`<path d="M${c} ${y-7}v16M${c-5} ${y-2}h10" stroke="#111" stroke-width="3"/><path d="M${c} ${y-7}v16M${c-5} ${y-2}h10" stroke="#fff" stroke-width="1"/>`:em==='chalice'?`<path d="M${c-4} ${y-8}q4 8 8 0zM${c} ${y-3}v6M${c-3} ${y+4}h6" fill="#e8b63a" stroke="#e8b63a" stroke-width="1.4"/>`:em==='lambda'?`<path d="M${c-4} ${y+4}l4-9 4 9" fill="none" stroke="#fff" stroke-width="1.6"/>`:em==='bend'?`<path d="M${c-6} ${y-8}l12 14" stroke="#e8b63a" stroke-width="2.5"/>`:em==='boss'?`<circle cx="${c}" cy="${y}" r="2.4" fill="#cfd4d8" ${OL1}/>`:em==='chirho'?`<path d="M${c} ${y+7}v-14h3a3 3 0 0 1 0 6h-3M${c-4} ${y-3}l8 6M${c+4} ${y-3}l-8 6" fill="none" stroke="#e8b63a" stroke-width="1.4"/>`:'';
+if(t==='round')s=`<circle cx="${c}" cy="${y}" r="10" fill="${col}" stroke="#2b2622" stroke-width="1"/><circle cx="${c}" cy="${y}" r="8.5" fill="none" stroke="#e8b63a" stroke-width=".8"/>`;
+else if(t==='small')s=`<circle cx="${c}" cy="${y-3}" r="6" fill="${col}" stroke="#2b2622" stroke-width="1"/><circle cx="${c}" cy="${y-3}" r="1.8" fill="#e8b63a"/>`;
+else if(t==='oval')s=`<ellipse cx="${c}" cy="${y}" rx="7.5" ry="12" fill="${col}" stroke="#2b2622" stroke-width="1"/>`;
+else if(t==='scutum')s=`<rect x="${c-6.5}" y="${y-12}" width="13" height="24" rx="2.5" fill="${col}" stroke="#2b2622" stroke-width="1"/><path d="M${c-4} ${y-8}l8 8M${c+4} ${y-8}l-8 8M${c-4} ${y+8}l8-8" stroke="#e8b63a" stroke-width="1"/><circle cx="${c}" cy="${y}" r="2" fill="#e8b63a"/>`;
+else if(t==='hex')s=`<path d="M${c-6} ${y-12}h12l2 6v12l-2 6h-12l-2-6v-12z" fill="${col}" stroke="#2b2622" stroke-width="1"/><path d="M${c} ${y-12}v24" stroke="rgba(0,0,0,.35)"/>`;
+else if(t==='wicker')s=`<rect x="${c-5}" y="${y-13}" width="10" height="26" rx="1" fill="${col}" stroke="#2b2622" stroke-width="1"/>`+[-8,-3,2,7].map(o=>`<path d="M${c-5} ${y+o}h10" stroke="rgba(255,255,255,.4)"/>`).join('');
+else if(t==='kite')s=`<path d="M${c-7} ${y-10}q7-5 14 0l-1 12-6 12-6-12z" fill="${col}" stroke="#2b2622" stroke-width="1"/>`;
+else if(t==='heater')s=`<path d="M${c-7} ${y-9}h14v9q0 9-7 13q-7-4-7-13z" fill="${col}" stroke="#2b2622" stroke-width="1"/>`;
+else if(t==='pavise')s=`<path d="M${c-8} ${y-15}h16v28h-16z" fill="${col}" stroke="#2b2622" stroke-width="1"/><path d="M${c} ${y-15}v28" stroke="rgba(0,0,0,.25)" stroke-width="2"/>`;
+else if(t==='rect')s=`<rect x="${c-6}" y="${y-11}" width="12" height="20" rx="1.5" fill="${col}" stroke="#2b2622" stroke-width="1"/><circle cx="${c}" cy="${y-3}" r="3.2" fill="none" stroke="#e8b63a" stroke-width="1.2"/>`;
+else return '';
+return s+E()}
+function helm(t,hx,hy,dir,col){
+switch(t){
+case'crest':return `<path d="M${hx-5} ${hy+2}q0-8 5-8q5 0 5 8v3h-3v-3h-4v3h-3z" fill="#c9a04a" ${OL1}/><path d="M${hx-6} ${hy-6}q6-8 12 0" fill="none" stroke="#2b2622" stroke-width="2.5"/>`;
+case'cap':return `<path d="M${hx-5} ${hy-1}q2-7 8-6l${dir*3} 3q-3 1-1 4z" fill="#e8dcc0" ${OL1}/>`;
+case'roman':return `<path d="M${hx-5} ${hy}q5-8 10 0z" fill="#9aa3a8" ${OL1}/><path d="M${hx} ${hy-4}v-5" stroke="#d33" stroke-width="3"/><path d="M${hx-5} ${hy}v4M${hx+5} ${hy}v4" stroke="#9aa3a8" stroke-width="1.6"/>`;
+case'cone':return `<path d="M${hx-5} ${hy}l5-8 5 8z" fill="#8a8f8c" ${OL1}/>`;
+case'nasal':return `<path d="M${hx-5} ${hy}l5-8 5 8z" fill="#8a8f8c" ${OL1}/><path d="M${hx+dir*2} ${hy}v4" stroke="#6f777d" stroke-width="1.4"/>`;
+case'great':return `<rect x="${hx-5}" y="${hy-6}" width="10" height="12" rx="1.5" fill="#9aa3a8" ${OL1}/><path d="M${hx-4} ${hy-1}h8" stroke="#2b2622" stroke-width="1.2"/>`;
+case'bascinet':return `<path d="M${hx-5} ${hy+4}v-6q0-6 5-8q5 2 5 8v6z" fill="#9aa3a8" ${OL1}/><path d="M${hx+dir*5} ${hy-1}l${dir*4} 2l${-dir*4} 2" fill="#9aa3a8" ${OL1}/>`;
+case'spike':return `<path d="M${hx-5} ${hy}q5-8 10 0z" fill="#b9a46a" ${OL1}/><path d="M${hx} ${hy-4}v-5" stroke="#6f777d" stroke-width="1.5"/>`;
+case'turban':return `<ellipse cx="${hx}" cy="${hy-3}" rx="5.5" ry="3.5" fill="#f3efe2" ${OL1}/><path d="M${hx} ${hy-6}v-3" stroke="#6f777d" stroke-width="1.4"/>`;
+case'fur':return `<path d="M${hx-5} ${hy-1}q5-9 10 0z" fill="${col}" ${OL1}/><rect x="${hx-6}" y="${hy-2}" width="12" height="3.5" rx="1.5" fill="#7a5a3c"/>`;
+case'kettle':return `<path d="M${hx-4} ${hy-1}q4-7 8 0z" fill="#8a8f8c" ${OL1}/><path d="M${hx-7.5} ${hy-1}h15" stroke="#6f777d" stroke-width="2.2" stroke-linecap="round"/>`;
+case'shako':return `<rect x="${hx-4}" y="${hy-11}" width="8" height="9" fill="#222" ${OL1}/><path d="M${hx-5} ${hy-2}h${10}" stroke="#222" stroke-width="2"/><circle cx="${hx}" cy="${hy-12}" r="1.8" fill="#fff"/>`;
+case'tassel':return `<path d="M${hx-5} ${hy}q5-8 10 0z" fill="#3b3f42" ${OL1}/><path d="M${hx} ${hy-4}q2-4-1-6" stroke="#d33" stroke-width="2.4" fill="none"/>`;
+case'hair':return `<path d="M${hx-5} ${hy+3}q-1-9 5-9q6 0 5 9l-2-5q-3 2-6 0z" fill="#b5843f" ${OL1}/>`;
+}return ''}
+function weapon(t,hx,yy,dir){const bx=hx,by=yy-22;
+switch(t){
+case'bow':return `<path d="M${bx+dir*8} ${by-14}q${dir*8} 12 0 24" fill="none" stroke="#6b4a2b" stroke-width="1.6"/><path d="M${bx+dir*8} ${by-14}v24" stroke="#ddd" stroke-width=".6"/>`;
+case'musket':return `<path d="M${bx} ${by+4}l${dir*30} -10" stroke="#5a3b22" stroke-width="2.2"/><path d="M${bx+dir*30} ${by-6}l${dir*8} -3" stroke="#cfd4d8" stroke-width="1.2"/>`;
+case'flail':return `<path d="M${bx} ${by}l${dir*14} -20" stroke="#6b4a2b" stroke-width="1.8"/><path d="M${bx+dir*14} ${by-20}q${dir*6} 2 ${dir*6} 8" fill="none" stroke="#555" stroke-width="1"/><rect x="${bx+dir*20-1.5}" y="${by-12}" width="3" height="7" fill="#6b4a2b"/>`;
+case'sword':return `<path d="M${bx+dir*2} ${by}l${dir*10} -16" stroke="#cfd4d8" stroke-width="2.2"/><path d="M${bx-1} ${by-1}h${dir*5}" stroke="#8a6b45" stroke-width="1.6"/>`;
+case'axe':return `<path d="M${bx} ${by}l${dir*12} -20" stroke="#6b4a2b" stroke-width="1.8"/><path d="M${bx+dir*10} ${by-18}q${dir*7} -1 ${dir*6} 7z" fill="#cfd4d8" ${OL1}/>`;
+case'halberd':return `<path d="M${bx} ${by}l${dir*20} -30" stroke="#6b4a2b" stroke-width="1.6"/><path d="M${bx+dir*17} ${by-26}l${dir*5} -1l${-dir*1} 6z" fill="#cfd4d8"/><path d="M${bx+dir*20} ${by-30}l${dir*3} -5" stroke="#cfd4d8" stroke-width="1.5"/><path d="M${bx+dir*18} ${by-29}l${-dir*2} -3" stroke="#d33" stroke-width="2"/>`;
+case'pilum':return `<path d="M${bx} ${by}l${dir*22} -26" stroke="#6b4a2b" stroke-width="1.5"/><path d="M${bx+dir*22} ${by-26}l${dir*6} -7" stroke="#cfd4d8" stroke-width="1"/>`;
+case'pike':
+default:return `<path d="M${bx} ${by}l${dir*22} -26" stroke="#6b4a2b" stroke-width="1.5"/><path d="M${bx+dir*20} ${by-26}l${dir*4} -5l${-dir*1} 6z" fill="#cfd4d8"/>`}}
+function wall(x,col,dir,n,st){const A=ST[st]||ST.saxon;let s='';for(let i=0;i<n;i++){const xx=x-dir*i*9,yy=150-(i%2)*3,hx=xx-dir*2,hy=yy-28;
+s+=`<rect x="${xx-5}" y="${yy-24}" width="10" height="${A.sh==='none'?24:18}" rx="3" fill="${col}" ${OL1}/>`;
+s+=`<circle cx="${hx}" cy="${hy}" r="4.5" fill="#e9c9a3" ${OL1}/>`+helm(A.he,hx,hy,dir,col);
+s+=weapon(A.wp,hx,yy,dir);
+s+=shield(A.sh,xx+dir*3,yy-12,col,A.em)}return s}
+
+function scene(){
+const W=360,G=150,s=sim(),sv=$('scene');
+if(!s){
+let g=`<rect width="${W}" height="190" fill="#2a6a64"/><rect y="${G}" width="${W}" height="40" fill="#6f8f4e"/>`+wall(120,'#2b5aa8',1,4,'saxon')+wall(250,'#c0392b',-1,4,'viking')+`<text x="180" y="40" text-anchor="middle" fill="#f3efe2" font-family="Cinzel,serif" font-weight="800" font-size="16">Vyber si bitvu na mapě</text>`;
+sv.innerHTML=g;$('bt').textContent='';$('giveup').hidden=true;
+$('task').innerHTML='Vyber si bitvu na mapě dole.';return}
+const {b,pos}=s,x0=34,x1=W-24,X=v=>x0+(v+b.buf)/(b.L+b.buf)*(x1-x0);
+let g=`<rect width="${W}" height="190" fill="#bfe1f0"/><rect y="${G}" width="${W}" height="40" fill="${b.t}"/>`;
+g+=`<path d="M${X(0)} ${G}v-40" stroke="#ffffff" stroke-dasharray="3 3" stroke-width="1.2"/><text x="${X(0)+3}" y="${G-32}" fill="#3b4a46" font-size="9" font-family="Inter,sans-serif">start</text>`;
+g+=`<path d="M10 ${G}l8-14 8 14z" fill="${b.pc}" stroke="#2b2622" stroke-width="1"/><text x="6" y="${G+14}" fill="#2b2622" font-size="9" font-weight="700" font-family="Inter,sans-serif">tábor</text>`;
+b.ms.forEach(([f,n,ic],i)=>{const mx=X(f*b.L),done=pos>=f*b.L;g+=(IC[ic]||IC.field)(mx,G)+`<text x="${mx}" y="${G+14+(i%2)*11}" text-anchor="middle" fill="${done?'#1d6b3a':'#2b2622'}" font-size="9" font-weight="${done?700:500}" font-family="Inter,sans-serif">${esc(fmt(f*b.L))} m${done?' ✓':''}</text>`});
+const fx=X(pos);
+g+=`<path d="M${fx} ${G-62}v70" stroke="#d93a22" stroke-width="2"/>`+wall(fx-9,b.pc,1,4,b.ps)+wall(fx+9,b.ec,-1,4,b.es);
+g+=`<text x="${Math.min(W-60,Math.max(40,fx))}" y="22" text-anchor="middle" fill="#d93a22" font-family="Cinzel,serif" font-weight="800" font-size="15">${esc(fmt(pos,1))} m z ${b.L}</text>`;
+sv.innerHTML=g;
+$('bt').textContent=b.n+' · '+b.y;$('giveup').hidden=false;
+const need=Math.ceil(ENEMY*b.pw/STEP),done=S.log.filter(e=>e.d===today&&counts(e)).reduce((a,e)=>a+e.n*tf(e.t),0),nx=b.ms.find(m=>m[0]*b.L>pos);
+$('task').innerHTML='Nepřítel dnes postoupí o <b>'+esc(fmt(ENEMY*b.pw,1))+' m</b> · ty jsi zatlačil <b>'+esc(fmt(done*STEP,1))+' m</b>'+(done>=need?' ✓':'');
+}
+
+/* mapa */
+const VIEW={eu:{lon0:-11,lon1:47,lat0:27,lat1:65},cn:{lon0:68,lon1:124,lat0:20,lat1:46}};
+let worldPaths={};
+function decodeRing(r,off){if(typeof r!=='string')return r;const out=[];let px=off[0],py=off[1];for(let i=0;i<r.length;i+=2){let x=r.charCodeAt(i)-64,y=r.charCodeAt(i+1)-64;x=(x>>1)^(-(x&1));y=(y>>1)^(-(y&1));x+=px;y+=py;px=x;py=y;out.push([x/1024,y/1024])}return out}
+function buildWorld(){const w=window.__world;if(!w||!w.features)return false;
+for(const k of Object.keys(VIEW)){const v=VIEW[k],c=Math.cos((v.lat0+v.lat1)/2*Math.PI/180),Wd=(v.lon1-v.lon0)*c,sc=360/Wd,H=(v.lat1-v.lat0)*sc;v.H=H;v.P=(lon,lat)=>[(lon-v.lon0)*c*sc,(v.lat1-lat)*sc];
+let d='';for(const f of w.features){const g=f.geometry;if(!g)continue;const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];const offs=g.encodeOffsets;
+polys.forEach((poly,pi)=>poly.forEach((ring,ri)=>{const o=offs?(g.type==='Polygon'?offs[ri]:offs[pi][ri]):[0,0];const pts=decodeRing(ring,o);if(!pts.length)return;
+let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;pts.forEach(p=>{mnx=Math.min(mnx,p[0]);mxx=Math.max(mxx,p[0]);mny=Math.min(mny,p[1]);mxy=Math.max(mxy,p[1])});
+if(mxx<v.lon0-2||mnx>v.lon1+2||mxy<v.lat0-2||mny>v.lat1+2)return;
+d+='M'+pts.map(p=>v.P(p[0],p[1]).map(n=>n.toFixed(1)).join(' ')).join('L')+'Z'}))}
+worldPaths[k]=d}return true}
+function stOf(b){if(S.cur&&S.cur.id===b.id)return'cur';const r=S.res[b.id];return r?r.st:'new'}
+const COL={new:'var(--gold)',cur:'var(--acc)',won:'var(--won)',lost:'var(--lost)'};
+function map(){
+const v=VIEW[mapV],sv=$('map');
+if(!v.P){const c=Math.cos((v.lat0+v.lat1)/2*Math.PI/180),sc=360/((v.lon1-v.lon0)*c);v.H=(v.lat1-v.lat0)*sc;v.P=(lon,lat)=>[(lon-v.lon0)*c*sc,(v.lat1-lat)*sc]}
+sv.setAttribute('viewBox','0 0 360 '+v.H.toFixed(0));
+let g=worldPaths[mapV]?`<path d="${worldPaths[mapV]}" fill="var(--land)" stroke="rgba(60,50,30,.35)" stroke-width=".5"/>`:`<text x="180" y="${(v.H-8).toFixed(0)}" text-anchor="middle" fill="#18201d" font-size="10">Načítám obrysy zemí…</text>`;
+const list=B.filter(b=>b.m===mapV);
+const pts=list.map(b=>v.P(b.lon,b.lat).slice());
+for(let it=0;it<40;it++)for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[j][0]-pts[i][0],dy=pts[j][1]-pts[i][1],d=Math.hypot(dx,dy)||.01;if(d<11){const k=(11-d)/2/d;pts[i][0]-=dx*k;pts[i][1]-=dy*k;pts[j][0]+=dx*k;pts[j][1]+=dy*k}}
+list.forEach((b,i)=>{const[x,y]=pts[i],st=stOf(b),on=sel===b.id;
+g+=`<g class="pin" data-id="${b.id}" tabindex="0" role="button" aria-label="${esc(b.n+', '+b.y)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on?6:4.5}" fill="${GC[grp(b.id).k]}" stroke="${on?'#18201d':'#2b2622'}" stroke-width="${on?1.6:.8}"/>${MK(st,x,y)}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="transparent"/></g>`});
+const si=list.findIndex(b=>b.id===sel);if(si>=0){const sb=list[si],[x,y]=pts[si];g+=`<text x="${Math.min(330,Math.max(30,x)).toFixed(1)}" y="${(y-11).toFixed(1)}" text-anchor="middle" fill="#18201d" stroke="var(--land)" stroke-width="3" paint-order="stroke" font-size="11" font-weight="700" font-family="Inter,sans-serif">${esc(sb.n)}</text>`}
+if(mapV==='cn'&&cnLocked())g+=`<rect x="0" y="0" width="360" height="${v.H.toFixed(0)}" fill="rgba(20,20,20,.45)" pointer-events="none"/><text x="180" y="${(v.H/2).toFixed(0)}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="Inter,sans-serif" pointer-events="none">Zamčeno: získej ${CN_NEED} trofeje</text><text x="180" y="${(v.H/2+20).toFixed(0)}" text-anchor="middle" fill="#fff" font-size="12" font-family="Inter,sans-serif" pointer-events="none">máš ${trophyCount()} z ${CN_NEED}</text>`;
+sv.innerHTML=g;
+document.querySelector('.tabs [data-m="cn"]').textContent=cnLocked()?'Čína (zamčeno)':'Čína';
+document.querySelectorAll('.tabs button').forEach(t=>t.setAttribute('aria-pressed',t.dataset.m===mapV));
+$('blist').innerHTML=TR.filter(t=>t.k!=='arn'&&list.some(b=>t.ids.includes(b.id))).map(t=>`<li class="gh" style="--gc:${GC[t.k]}"><i></i>${esc(GN[t.k])} <small>${t.ids.filter(won).length} z ${t.ids.length}</small></li>`+list.filter(b=>t.ids.includes(b.id)).sort((a,b)=>yr(a)-yr(b)).map(b=>{const st=stOf(b);return `<li><button type="button" class="${st}" data-id="${b.id}" style="border-left:6px solid ${GC[t.k]}"><span>${esc(b.n)}${b.arn?' · Arn':''}</span><small>${esc(b.y)} · <span class="dif">${'⚔'.repeat(b.dif)}</span> · ${{new:'čeká',cur:'probíhá',won:'vyhráno',lost:'prohráno'}[st]}</small></button></li>`}).join('')).join('');
+det()}
+const yr=b=>{const n=parseInt(b.y);return /př/.test(b.y)?-n:n};
+function det(){const b=B.find(x=>x.id===sel),el=$('det');
+if(!b){el.innerHTML='<p class="note" style="margin:0">Klepni na bitvu.</p>';return}
+const st=stOf(b),r=S.res[b.id];
+let btn='';if(b.m==='cn'&&cnLocked())btn=`<p class="note"><b>Čína je zatím zamčená.</b> Odemkne se, až získáš ${CN_NEED} trofeje, teď máš ${trophyCount()}.</p>`;else if(st==='cur')btn='<p class="note">Tuhle bitvu právě vybojováváš.</p>';else if(S.cur)btn='<p class="note">Nejdřív dobojuj nebo vzdej bitvu, kterou máš rozjetou.</p>';else btn=`<button type="button" class="primary" id="startB">${st==='new'?'Začít bitvu':'Bojovat znovu'}</button>`;
+el.innerHTML=`<h3>${esc(b.n)}</h3>${b.arn?'<p class="meta" style="margin:2px 0 0">Bitva z příběhu Arna z Gothie</p>':''}<p class="meta">${esc(b.y)} · obtížnost <span class="dif">${'⚔'.repeat(b.dif)}</span> · ${esc(b.L)} m · nepřítel postoupí o ${esc(fmt(ENEMY*b.pw,1))} m denně${r?' · vítězství '+esc(r.w)+', prohry '+esc(r.l):''}</p>
+<p class="sides"><b>Ty:</b> ${esc(b.me)}<br><b>Proti tobě:</b> ${esc(b.en)}</p><p>${esc(b.h)}</p><div class="fact">${esc(b.f)}</div>
+<b>Cestou zatlačíš nepřítele:</b><ol>${b.ms.map(m=>'<li>'+esc(m[1])+' ('+esc(fmt(m[0]*b.L))+' m)</li>').join('')}</ol>
+<p class="note">Na udržení linie potřebuješ každý den ${esc(Math.ceil(ENEMY*b.pw/STEP))} kliků, co uděláš navíc, posune tě dopředu.</p>${btn}`}
+
+function soldier(win,A){A=A||ST.saxon;
+const sk='#e9c9a3',ol='stroke="#2b2622" stroke-width="1.5"',he=A.he==='great'?'nasal':A.he,mail=['nasal','cone','bascinet','kettle','spike'].includes(he);
+let g=`<path d="M34 190Q40 138 100 130Q160 138 166 190Z" fill="#2b5aa8" ${ol}/>`;
+if(A.wp==='musket')g+=`<path d="M60 142L140 190M140 142L60 190" stroke="#f3efe2" stroke-width="7"/><path d="M100 132v58" stroke="#1f437f" stroke-width="2"/>`;
+else if(A.em==='cross')g+=`<path d="M100 140v50M80 160h40" stroke="#fff" stroke-width="9"/>`;
+else if(A.em==='chirho')g+=`<path d="M100 186v-44h9a9 9 0 0 1 0 18h-9M86 150l28 22M114 150l-28 22" fill="none" stroke="#e8b63a" stroke-width="5"/>`;
+else if(A.em==='chalice')g+=`<path d="M86 146q14 22 28 0zM100 160v14M90 176h20" fill="#e8b63a" stroke="#e8b63a" stroke-width="4"/>`;
+else g+=`<path d="M100 132V190" stroke="#e8b63a" stroke-width="6"/><path d="M62 150l18 8M138 150l-18 8" stroke="#1f437f" stroke-width="3"/>`;
+g+=`<g class="hd">`+(mail?`<circle cx="100" cy="96" r="44" fill="#9aa3a8" ${ol}/>`:`<path d="M84 124h32v14h-32z" fill="${sk}" ${ol}/>`)+`<ellipse cx="100" cy="100" rx="27" ry="31" fill="${sk}" ${ol}/>`;
+const dome=(f)=>`<path d="M56 84Q58 28 100 26Q142 28 144 84Z" fill="${f}" ${ol}/><path d="M64 60Q100 50 136 60" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none"/>`;
+switch(he){
+case'crest':g+=`<path d="M52 70Q54 24 100 24Q146 24 148 70V118Q140 120 132 110V86H68V110Q60 120 52 118Z" fill="#c9a04a" ${ol}/><path d="M60 40Q100-12 140 40" fill="none" stroke="#2b2622" stroke-width="14" stroke-linecap="round"/><path d="M96 86h8v22h-8z" fill="#c9a04a" ${ol}/>`;break;
+case'roman':g+=dome('#a9b1b6')+`<path d="M58 80h84v8H58z" fill="#8d969d" ${ol}/><path d="M60 86q-2 22 12 30v-30zM140 86q2 22-12 30v-30z" fill="#a9b1b6" ${ol}/><path d="M100 26V4" stroke="#d33" stroke-width="12"/><path d="M78 6h44" stroke="#d33" stroke-width="8" stroke-linecap="round"/>`;break;
+case'cone':g+=`<path d="M56 84L100 18L144 84Z" fill="#8d969d" ${ol}/><rect x="54" y="78" width="92" height="10" rx="3" fill="#6f777d" ${ol}/>`;break;
+case'bascinet':g+=`<path d="M58 118V76Q60 30 100 14Q140 30 142 76V118Q132 116 128 100V84H72V100Q68 116 58 118Z" fill="#9aa3a8" ${ol}/>`;break;
+case'kettle':g+=`<path d="M64 78Q66 30 100 30Q134 30 136 78Z" fill="#8d969d" ${ol}/><path d="M34 80Q100 64 166 80L160 88Q100 76 40 88Z" fill="#6f777d" ${ol}/>`;break;
+case'spike':g+=dome('#b9a46a')+`<rect x="54" y="78" width="92" height="10" rx="3" fill="#8a7a4a" ${ol}/><path d="M100 26V2" stroke="#6f777d" stroke-width="6"/>`;break;
+case'turban':g+=`<ellipse cx="100" cy="62" rx="50" ry="32" fill="#f3efe2" ${ol}/><path d="M56 70Q100 40 144 70M60 52Q100 30 140 52" stroke="#d9d2bf" stroke-width="4" fill="none"/><circle cx="100" cy="62" r="7" fill="#d33" ${ol}/>`;break;
+case'fur':g+=`<path d="M58 78Q60 22 100 22Q140 22 142 78Z" fill="#2b5aa8" ${ol}/><rect x="48" y="70" width="104" height="20" rx="10" fill="#7a5a3c" ${ol}/>`;break;
+case'cap':g+=`<path d="M58 84Q54 30 96 22Q130 18 150 36L132 46Q146 60 142 84Z" fill="#e8dcc0" ${ol}/><path d="M58 84Q60 120 72 130M142 84Q140 120 128 130" fill="none" stroke="#e8dcc0" stroke-width="10"/>`;break;
+case'shako':g+=`<path d="M64 86V20H136V86Z" fill="#222" ${ol}/><path d="M58 86h84" stroke="#222" stroke-width="10" stroke-linecap="round"/><path d="M92 40h16v16H92z" fill="#e8b63a"/><path d="M100 20V0" stroke="#fff" stroke-width="10" stroke-linecap="round"/>`;break;
+case'tassel':g+=dome('#3b3f42')+`<rect x="54" y="78" width="92" height="10" rx="3" fill="#2b2f32" ${ol}/><path d="M100 26q16-20 4-28" stroke="#d33" stroke-width="10" fill="none" stroke-linecap="round"/>`;break;
+case'hair':g+=`<path d="M70 132Q48 100 60 60Q74 26 100 26Q126 26 140 60Q152 100 130 132L126 96Q118 70 100 68Q82 70 74 96Z" fill="#b5843f" ${ol}/><path d="M76 116Q100 150 124 116Q122 134 100 140Q78 134 76 116Z" fill="#a0702f"/><path d="M78 114q11-8 22-2q11-6 22 2q-10 6-22 2q-12 4-22-2z" fill="#8a5d26"/>`;break;
+default:g+=dome('#8d969d')+`<rect x="54" y="78" width="92" height="10" rx="3" fill="#6f777d" ${ol}/><rect x="96" y="84" width="8" height="26" rx="2" fill="#6f777d" ${ol}/>`;}
+if(win)g+=`<path d="M78 100q6-7 12 0M110 100q6-7 12 0" fill="none" stroke="#2b2622" stroke-width="2.5" stroke-linecap="round"/><circle cx="78" cy="111" r="5" fill="#f2a1a1" opacity=".8"/><circle cx="122" cy="111" r="5" fill="#f2a1a1" opacity=".8"/><path d="M84 116Q100 134 116 116Z" fill="#7a2a1f" ${ol}/>`;
+else g+=`<path d="M76 92l14-5M110 87l14 5" stroke="#2b2622" stroke-width="2.5" stroke-linecap="round"/><circle cx="85" cy="99" r="3" fill="#2b2622"/><circle cx="115" cy="99" r="3" fill="#2b2622"/><path d="M118 104q-3 6 0 9q3-3 0-9z" fill="#7cc4ec"/><path d="M87 124Q100 113 113 124" fill="none" stroke="#2b2622" stroke-width="2.5" stroke-linecap="round"/>`;
+g+='</g>';
+if(win)g+=`<path d="M160 60l4-10 4 10-10-6h12zM34 50l3-8 3 8-8-5h10zM150 20l3-7 3 7-7-4h8z" fill="#ffd23f"/>`;
+else g+=`<g class="st"><path d="M122 6l8 16 18-4-12 14 12 14-18-4-8 16-6-16-18 4 12-14-12-14 18 4z" fill="#ffd23f" stroke="#e08a1f" stroke-width="2"/><text x="136" y="74" fill="#ffd23f" stroke="#2b2622" stroke-width="1.5" paint-order="stroke" font-family="Inter,sans-serif" font-weight="800" font-size="21">BUM!</text></g><g class="sw"><path d="M118 33L135.7 30.9L309.1 -143.5L293.5 -159.1L120.1 15.3Z" fill="#dfe5ea" stroke="#2b2622" stroke-width="2"/><path d="M134 13L290 -143" stroke="#9aa5ad" stroke-width="4" stroke-linecap="round"/><path d="M122 27L296 -147" stroke="#ffffff" stroke-width="2" opacity=".7"/></g>`;
+return g}
+function banner(st,b,gave){const el=$('ban'),won=st==='won';el.className=won?'':'lost';
+$('banSv').innerHTML=soldier(won,ST[b.ps]);
+$('banT').textContent=won?'Slavné vítězství!':'Zase jsi prohrál.';
+$('banT2').textContent='Zase jsi prohrál.';$('banT2').hidden=won;
+const nt=won&&S.res[b.id]&&S.res[b.id].w===1?TR.filter(t=>t.ids.includes(b.id)&&t.ids.every(x=>S.res[x]&&S.res[x].st==='won')):[];
+const cnNow=won&&nt.length>0&&trophyCount()>=CN_NEED&&trophyCount()-nt.length<CN_NEED;
+$('banS').textContent=won?b.n+' ('+b.y+') je tvoje.'+(nt.length?' Získal jsi trofej: '+nt.map(t=>t.n).join(', ')+'!':'')+(cnNow?' Odemkl jsi Čínu!':'')+' Na mapě si vyber další bitvu.':b.n+(gave?': bitvu jsi vzdal.':': nepřítel tě zatlačil až k táboru.')+' Zkus to znovu, nebo si vyber lehčí bitvu.';
+el.hidden=false;$('scene').style.display='none';$('bt').hidden=true;requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),top=scrollY+r.top-Math.max(8,(innerHeight-r.height)/2);scrollTo({top:Math.max(0,top),behavior:'smooth'})})}
+function streak(){let n=0,d=today;if(!S.log.some(e=>e.d===d))d=addD(d,-1);while(S.log.some(e=>e.d===d)){n++;d=addD(d,-1)}return n}
+function render(){
+const s=settle();
+if(s)banner(s.st,s.b);
+const n=S.log.reduce((a,e)=>a+e.n,0);
+$('sN').textContent=fmt(n);
+$('sW').textContent=fmt(Object.values(S.res).filter(r=>r.st==='won').length);
+$('sS').textContent=fmt(streak());
+$('sJ').textContent=fmt(S.log.reduce((a,e)=>a+e.n*tf(e.t),0)*.64*S.kg*9.81*.3/1000);
+const L=[...S.log].sort((a,b)=>b.d.localeCompare(a.d));$('he').hidden=L.length>0;
+$('hl').innerHTML=L.map(e=>'<li><span>'+esc(parse(e.d).toLocaleDateString('cs-CZ',{weekday:'short',day:'numeric',month:'numeric'}))+' · <b>'+esc(e.n)+'×</b> '+esc((TYPES.find(t=>t[0]===e.t)||TYPES[0])[1])+'</span><button type="button" data-del="'+esc(e.id)+'" aria-label="Smazat zápis">Smazat</button></li>').join('');
+scene();map();trophies()}
+
+function load(){
+$('eT').innerHTML=TYPES.map(t=>'<option value="'+t[0]+'">'+t[1]+'</option>').join('');
+$('eDate').value=today;$('sKg').value=S.kg;
+render();if(!mem)$('msg').textContent='Tenhle prohlížeč neumí zápisy uložit. Zkus stránku otevřít v Chromu.'}
+
+$('plus').addEventListener('click',()=>{$('eN').value=Math.min(500,(+$('eN').value||0)+1)});
+$('minus').addEventListener('click',()=>{$('eN').value=Math.max(0,(+$('eN').value||0)-1)});
+$('save').addEventListener('click',()=>{
+const n=Math.round(+$('eN').value),d=$('eDate').value||today;
+if(!(n>0)){$('msg').textContent='Zadej aspoň jeden klik.';return}
+if(d>today){$('msg').textContent='Do budoucna zapisovat nejde.';return}
+const before=sim();
+S.log.push({id:Date.now().toString(36),ts:Date.now(),d,n,t:$('eT').value});save();
+const after=sim();
+let m='Uloženo.';if(after&&before&&!after.res){const hit=after.b.ms.filter(x=>before.pos<x[0]*after.b.L&&after.pos>=x[0]*after.b.L).pop();if(hit)m='Hurá! Zatlačil jsi je až: '+hit[1]+'!';else if(S.cur&&d<S.cur.d0)m='Uloženo. Ten den byl ještě před začátkem bitvy, do ní se nepočítá.'}
+$('msg').textContent=m;render()});
+$('hl').addEventListener('click',e=>{const id=e.target.closest('button')?.dataset.del;if(!id)return;const i=S.log.findIndex(x=>x.id===id);if(i<0)return;undoItem=S.log.splice(i,1)[0];save();$('undo').hidden=false;render()});
+$('undo').addEventListener('click',()=>{if(undoItem){S.log.push(undoItem);undoItem=null;save();render()}$('undo').hidden=true});
+$('sKg').addEventListener('change',()=>{const v=+$('sKg').value;if(v>=40&&v<=250){S.kg=v;save();render()}});
+document.querySelector('.tabs').addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if(m){mapV=m;map()}});
+const pick=id=>{sel=id;map();$('det').scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('map').addEventListener('click',e=>{const p=e.target.closest('.pin');if(p)pick(p.dataset.id)});
+$('map').addEventListener('keydown',e=>{const p=e.target.closest('.pin');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(p.dataset.id)}});
+$('blist').addEventListener('click',e=>{const id=e.target.closest('button')?.dataset.id;if(id)pick(id)});
+$('det').addEventListener('click',e=>{if(e.target.id!=='startB'||S.cur)return;S.cur={id:sel,d0:today,t0:Date.now()};save();$('msg').textContent='Bitva začala! Počítá se každý klik, který zapíšeš od teď.';$('ban').hidden=true;$('scene').style.display='';$('bt').hidden=false;render();scrollTo({top:0,behavior:'smooth'})});
+$('banX').addEventListener('click',()=>{$('ban').hidden=true;$('scene').style.display='';$('bt').hidden=false});
+const giveup=$('giveup');let gu=0;
+giveup.addEventListener('click',()=>{if(!S.cur)return;if(!gu){gu=1;giveup.textContent='Opravdu vzdát? Klepni znovu';setTimeout(()=>{gu=0;giveup.textContent='Vzdát bitvu'},4000);return}
+const r=S.res[S.cur.id]||{w:0,l:0};r.l++;if(r.st!=='won')r.st='lost';r.d=today;S.res[S.cur.id]=r;const gb=B.find(x=>x.id===S.cur.id);S.cur=null;gu=0;giveup.textContent='Vzdát bitvu';save();render();banner('lost',gb,1)});
+$('copy').addEventListener('click',async()=>{const t='KLIKY:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('bk').value=t;try{await navigator.clipboard.writeText(t);$('bmsg').textContent='Záloha je zkopírovaná.'}catch(e){$('bmsg').textContent='Zálohu označ v poli a zkopíruj ručně.'}});
+{let wq=0;const wb=$('wipe');wb.addEventListener('click',()=>{if(!wq){wq=1;wb.textContent='Opravdu smazat vše? Klepni znovu';setTimeout(()=>{wq=0;wb.textContent='Začít od nuly'},4000);return}wq=0;wb.textContent='Začít od nuly';S.log=[];S.res={};S.cur=null;save();load();$('bmsg').textContent='Hotovo, všechny zápisy jsou smazané a začíná se od nuly.'})}
+$('restore').addEventListener('click',()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob($('bk').value.trim().replace(/^KLIKY:/,'')))));if(!d||!Array.isArray(d.log))throw 0;
+const okD=s=>/^\d{4}-\d{2}-\d{2}$/.test(s);
+S={kg:+d.kg||100,defw:d.defw!=null?+d.defw:10,log:d.log.filter(e=>e&&okD(e.d)).map(e=>({id:String(e.id||Math.random().toString(36).slice(2)),d:e.d,n:Math.max(0,Math.round(+e.n||0)),t:['k','z','l'].includes(e.t)?e.t:'k',ts:+e.ts||0})),
+wind:Object.fromEntries(Object.entries(d.wind||{}).filter(([k,v])=>okD(k)&&+v>=0).map(([k,v])=>[k,Math.round(+v)])),
+res:Object.fromEntries(Object.entries(d.res||{}).filter(([k])=>B.some(b=>b.id===k)).map(([k,r])=>[k,{w:+r.w||0,l:+r.l||0,st:r.st==='won'?'won':'lost',d:okD(r.d)?r.d:today}])),
+cur:d.cur&&B.some(b=>b.id===d.cur.id)&&okD(d.cur.d0)?{id:d.cur.id,d0:d.cur.d0,t0:+d.cur.t0||0}:null};
+save();load();$('bmsg').textContent='Obnoveno: '+S.log.length+' zápisů.'}catch(e){$('bmsg').textContent='Tenhle text nevypadá jako záloha.'}});
+
+load();
+const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js';
+sc.onload=()=>{try{if(buildWorld())map()}catch(e){}};document.body.appendChild(sc);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#eDate,#eN,#eT').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>

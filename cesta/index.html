@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tatínkova cesta vzhůru 2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#1d3b57">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cesta vzhůru">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:light-dark(#fffdf7,#14161f);--sky:light-dark(#bfe6ff,#1d3b57);--ink:light-dark(#1d1b26,#f4f1ea);--soft:light-dark(#5e5a6b,#b9b4c4);--stone:light-dark(#2d2a38,#e6e1d6);--grass:light-dark(#7bd36a,#3c7d43);--acc:light-dark(#ff5a36,#ff7c5c);--fill:light-dark(#ffe07a,#6b5512);--line:light-dark(#ece4d4,#2e2c3a);--card:light-dark(#fff1dc,#24222f);--t1:#ffe27a;--t2:#b8f0cf;--t3:#ffc8da;--t4:#c4e3ff;--tink:#1d1b26}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,Inter,sans-serif;font-stretch:112%}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:0;font-weight:800}
+h2{font-size:20px;margin:0 0 10px;font-weight:700}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:10px;border:1.5px solid var(--stone);background:transparent;padding:0 16px;cursor:pointer;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;min-height:44px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--sky);padding:22px 0 0}.hero h1,#next{text-align:center}
+.hero p{margin:6px 0 0;color:var(--soft)}
+#sky{display:block;width:100%;height:auto;margin-top:10px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.zbar{display:flex;align-items:center;gap:8px;padding:10px 0 4px}.zbar button{min-width:52px;background:var(--bg);border-color:transparent;font-size:18px}.zbar button:disabled{opacity:.35;cursor:default}#zReset{font-size:15px;background:var(--acc);color:#fff}.zi{flex:1;font-size:13px;color:var(--soft);text-align:center}.zh{margin:0!important;padding:0 0 12px;font-size:13px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 16px;max-width:720px;margin:0 auto}
+.stats div{padding:14px 16px;border-radius:16px;color:var(--tink)}
+.stats div:nth-child(1){background:var(--t1)}.stats div:nth-child(2){background:var(--t2)}.stats div:nth-child(3){background:var(--t3)}.stats div:nth-child(4){background:var(--t4)}
+.stats b{display:block;font-size:30px;line-height:1.1;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800}
+.stats span{font-size:13px;color:#4a4655}
+.stats .big b{color:#c43a14}
+</style>
+<header class="hero">
+<div class="wrap">
+<h1>Tatínkova cesta vzhůru 2027</h1>
+<p id="next">Každý shyb je půl metru vzhůru. Shyb s gumou se počítá podle toho, kolik kil guma ubere.</p>
+</div>
+<div class="wrap"><svg id="sky" viewBox="0 0 360 250" role="img" aria-label="Kreslené budovy ve skutečném poměru výšek, vybarvené do výšky, kterou už jsi vyšplhal. Tažením do strany se oddálí a ukážou další cíle."></svg>
+<div class="zbar"><button type="button" id="zL" aria-label="Ukázat menší cíle">◀</button><span id="zInfo" class="zi"></span><button type="button" id="zReset" hidden>Aktuální cíl</button><button type="button" id="zR" aria-label="Ukázat další cíle">▶</button></div>
+<p class="zh">Táhni panorama do strany a oddálíš ho.</p></div>
+</header>
+<section class="stats" aria-live="polite">
+<div class="big"><b id="sM">0 m</b><span>vyšplháno celkem</span></div>
+<div><b id="sN">0</b><span>shybů celkem</span></div>
+<div><b id="sT">1×</b><span id="sTl">dnešní cíl</span></div>
+<div><b id="sJ">0 kJ</b><span>vykonaná práce</span></div>
+</section>
+
+<style>
+.today{padding:22px 0;text-align:center}.today .row{justify-content:center}.today .primary{flex:0 1 360px;margin:0 auto}.today .dt{align-items:center}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.count{display:flex;align-items:center;gap:8px}
+.count input{width:90px;text-align:center;font-size:28px;font-weight:700;font-family:Archivo,sans-serif}
+.count button{width:52px;font-size:24px;padding:0;background:var(--t4);color:var(--tink);border-color:transparent}
+.primary{background:var(--acc);border-color:var(--acc);color:#fff;flex:1 1 160px}
+#msg{min-height:24px;margin:10px 0 0;font-weight:600;color:var(--acc)}
+.dt{display:flex;flex-direction:column;font-size:13px;color:var(--soft);gap:4px}
+#eHint{font-size:13px;color:var(--soft);margin:8px 0 0}
+</style>
+<section class="wrap today">
+<h2>Zapsat shyby</h2>
+<div class="row">
+<label class="dt" for="eDate">Den<input type="date" id="eDate"></label>
+<div class="count">
+<button type="button" id="minus" aria-label="O jeden méně">−</button>
+<input type="number" id="eN" min="0" max="300" step="1" value="1" inputmode="numeric" aria-label="Počet shybů">
+<button type="button" id="plus" aria-label="O jeden víc">+</button>
+</div>
+<label class="dt" for="eBand">Guma<select id="eBand"></select></label>
+</div>
+<p id="eHint"></p>
+<div class="row" style="margin-top:12px"><button type="button" class="primary" id="save">Uložit</button></div>
+<p id="msg" aria-live="polite"></p>
+</section>
+
+<style>
+.ms{padding:6px 0 18px}
+.ms ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ms li{display:flex;flex-direction:column;border-radius:14px;background:var(--card);overflow:hidden}
+.ms li .pic{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:saturate(.6);opacity:.7;transition:filter .6s,opacity .6s;background:var(--sky)}
+.ms li.done .pic{filter:none;opacity:1}
+.ms li .tx{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.ms li .h{font-family:Archivo,sans-serif;font-weight:800;font-size:22px;font-stretch:112%;line-height:1.1}
+.ms li .nm{font-size:14px;line-height:1.3}
+.ms li.done{background:var(--fill);box-shadow:inset 0 0 0 3px var(--acc)}
+.ms li .st{font-size:13px;color:var(--soft)}
+.ms li.done .st{color:var(--ink);font-weight:600}
+.ms li.gold{grid-column:1/-1;justify-self:center;width:calc(50% - 6px);box-shadow:0 0 0 4px #e8b63a,0 0 22px rgba(232,182,58,.7);text-align:center}
+.ms li.gold.done{box-shadow:0 0 0 4px #e8b63a,0 0 0 7px var(--acc),0 0 26px rgba(232,182,58,.9)}
+.ms li.gold .tx{align-items:center}
+.ms li.bronze{box-shadow:0 0 0 4px #b87333,0 0 16px rgba(184,115,51,.55)}.ms li.bronze.done{box-shadow:0 0 0 4px #b87333,0 0 0 7px var(--acc)}
+.ms li.silver{box-shadow:0 0 0 4px #b9c2cb,0 0 16px rgba(185,194,203,.75)}.ms li.silver.done{box-shadow:0 0 0 4px #b9c2cb,0 0 0 7px var(--acc)}
+</style>
+<section class="wrap ms">
+<h2 id="l1h">Milníky</h2>
+<ol id="msl"></ol>
+<div id="l2" hidden><h2 id="l2h" style="margin-top:26px;text-align:center">Hotovo? Kdo ví…</h2>
+<p class="note" style="margin:-4px 0 12px;text-align:center">Cesta pokračuje do hor. Počítá se znovu od nuly, podle výšky nad mořem.</p>
+<ol id="msl2"></ol></div>
+</section>
+
+<style>
+.hist{padding:6px 0 18px}
+.hist ul{list-style:none;margin:0;padding:0}
+.hist li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.hist li span{flex:1}
+.hist li .g{flex:none;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--soft)}
+.hist li button{min-height:40px;padding:0 12px;font-size:14px;border-color:var(--line)}
+.empty{color:var(--soft)}
+</style>
+<section class="wrap hist">
+<h2>Zápisy</h2>
+<ul id="hl"></ul>
+<p class="empty" id="he">Zatím žádné shyby. První zápis je nejtěžší, pak už to jede.</p>
+<button type="button" id="undo" hidden>Vrátit smazání</button>
+</section>
+
+<style>
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.set label,.bandrow label{display:flex;flex-direction:column;font-size:13px;color:var(--soft);gap:4px}
+.bandrow{display:grid;grid-template-columns:minmax(0,1fr) 90px auto;gap:8px;align-items:end;margin-top:8px}
+.bandrow button{border-color:var(--line)}
+textarea{width:100%;min-height:80px;margin-top:8px;font-size:13px}
+.note{font-size:13px;color:var(--soft)}
+footer{padding:24px 0 40px;text-align:center;color:var(--soft)}
+footer q{font-family:Georgia,serif;font-size:19px;display:block;color:var(--acc)}
+</style>
+<section class="wrap">
+<details>
+<summary>Nastavení</summary>
+<div class="set">
+<label for="sStart">Začátek výzvy<input type="date" id="sStart"></label>
+<label for="sKg">Tvoje váha (kg)<input type="number" id="sKg" min="30" max="200" step="1" value="90" inputmode="numeric"></label>
+<label for="sHouse">Výška našeho domu (m)<input type="number" id="sHouse" min="3" max="30" step="0.5" value="8" inputmode="decimal"></label>
+<label for="sStep">Metrů na shyb<input type="number" id="sStep" min="0.3" max="0.8" step="0.05" value="0.5" inputmode="decimal"></label>
+</div>
+<p class="note">Denní cíl roste o jeden shyb každé dva týdny, až na 10 denně. Pak už jen držet.</p>
+<h2 style="font-size:16px;margin:16px 0 0">Moje gumy</h2>
+<p class="note" style="margin:4px 0 0">Napiš, kolik kilo guma ubere. Shyb s ní se počítá jen za tu část váhy, kterou zvedáš sám.</p>
+<div id="bands"></div>
+<button type="button" id="addBand" style="margin-top:10px">Přidat gumu</button>
+</details>
+<details>
+<summary>Záloha</summary>
+<p class="note">Zápisy se ukládají jen v tomhle telefonu a prohlížeči. Občas si zkopíruj zálohu (třeba do zprávy synovi), ať o nic nepřijdeš.</p>
+<div class="row"><button type="button" id="copy">Zkopírovat zálohu</button><button type="button" id="restore">Obnovit ze zálohy</button><button type="button" id="wipe">Začít od nuly</button></div>
+<textarea id="bk" aria-label="Text zálohy" placeholder="Sem vlož text zálohy a stiskni Obnovit"></textarea>
+<p id="bmsg" class="note" aria-live="polite"></p>
+</details>
+</section>
+<footer class="wrap"><q>Všechno mohu v Kristu, který mi dává sílu.</q>Filipským 4,13</footer>
+
+<script>
+{
+const K='tatka-shyby-v3';
+const $=i=>document.getElementById(i);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const today=ymd(new Date());
+const DEF={start:'2027-01-01',kg:90,house:8,step:0.5,bands:[{id:'b20',name:'Lehká guma',kg:20},{id:'b30',name:'Střední guma',kg:30},{id:'b40',name:'Silná guma',kg:40}],log:[]};
+let S=JSON.parse(JSON.stringify(DEF));
+let mem=true;
+try{const raw=localStorage.getItem(K);if(raw){const d=JSON.parse(raw);if(d&&Array.isArray(d.log))S=Object.assign(S,d)}}catch(e){mem=false}
+if(!Array.isArray(S.bands))S.bands=DEF.bands;
+S.log=S.log.map(e=>({id:e.id,d:e.d,n:+e.n||0,b:+e.b||0,bn:e.bn||''}));
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){mem=false}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=0)=>Number(n).toLocaleString('cs-CZ',{maximumFractionDigits:d,minimumFractionDigits:0});
+const perRep=b=>S.step*Math.max(0,(S.kg-b)/S.kg);
+const meters=()=>S.log.reduce((a,e)=>a+e.n*perRep(e.b),0);
+const reps=()=>S.log.reduce((a,e)=>a+e.n,0);
+const week=d=>Math.max(1,Math.floor((parse(d)-parse(S.start))/864e5/7)+1);
+const target=d=>Math.min(10,Math.ceil(week(d)/2));
+let undoItem=null;
+
+const OL='stroke="#2b2622" stroke-width="1" stroke-linejoin="round"';
+const bl=(x0,w,Hp,base)=>{const X=f=>+(x0+f*w).toFixed(1),Y=f=>+(base-f*Hp).toFixed(1),pts=p=>p.map(q=>X(q[0])+','+Y(q[1])).join(' ');return{
+R:(a,b,c,d,f,s=1)=>'<rect x="'+X(a)+'" y="'+Y(d)+'" width="'+(X(c)-X(a)).toFixed(1)+'" height="'+(Y(b)-Y(d)).toFixed(1)+'" fill="'+f+'" '+(s?OL:'')+'/>',
+P:(p,f,s=1)=>'<polygon points="'+pts(p)+'" fill="'+f+'" '+(s?OL:'')+'/>',
+C:(a,b,r,f)=>'<circle cx="'+X(a)+'" cy="'+Y(b)+'" r="'+r+'" fill="'+f+'" '+OL+'/>',
+W:(a,b,c,d,f)=>'<polygon points="'+pts([[a,b],[a,d-(d-b)*.25],[(a+c)/2,d],[c,d-(d-b)*.25],[c,b]])+'" fill="'+f+'"/>'}};
+const arc=(cx,cy,rx,ry,n=10)=>Array.from({length:n+1},(_,i)=>{const t=Math.PI*i/n;return[cx-rx*Math.cos(t),cy+ry*Math.sin(t)]});
+
+const D={
+dum:b=>{const wl='#ece3c9',rf='#a9513a',fr='#f7f4ec',gl='#6b4a35';return b.R(.06,.13,.94,.6,wl)+b.P([[0,.58],[.16,1],[.84,1],[1,.58]],rf)+b.R(.13,.35,.37,.49,fr)+b.R(.15,.37,.35,.47,gl,0)+b.R(.11,.33,.39,.355,'#b9b4a6',0)+b.R(.63,.35,.87,.49,fr)+b.R(.65,.37,.85,.47,gl,0)+b.R(.61,.33,.89,.355,'#b9b4a6',0)+b.R(.43,.13,.57,.4,'#8a4b2c')+b.R(0,0,1,.13,'#cdb88f')},
+sloup:b=>{const st='#6e5c48',dk='#4b3e32',au='#d6aa4c';return b.R(0,0,1,.05,'#8c7b67')+b.R(.12,.05,.88,.24,st)+b.W(.43,.05,.57,.18,dk)+b.P([[.3,.24],[.7,.24],[.58,.62],[.42,.62]],st)+b.P([[.42,.62],[.58,.62],[.54,.86],[.46,.86]],dk)+b.C(.18,.27,1.6,au)+b.C(.35,.27,1.4,au)+b.C(.65,.27,1.4,au)+b.C(.82,.27,1.6,au)+b.C(.5,.47,2.4,au)+b.C(.5,.74,2.4,au)+b.P([[.5,.99],[.53,.93],[.62,.92],[.54,.89],[.56,.82],[.5,.86],[.44,.82],[.46,.89],[.38,.92],[.47,.93]],au)+b.R(.49,.9,.51,1,au,0)},
+hejcin:b=>{const cr='#f1ead9',sh='#dcd2bc',sp='#3d4248',wn='#5a6068';let s=b.R(.18,0,1,.24,cr)+b.R(.18,.24,1,.27,'#9aa0a6');for(const f of[.3,.4,.5,.6,.7,.8,.9])s+=b.R(f,.14,f+.05,.2,wn,0)+b.R(f,.04,f+.05,.09,wn,0);s+=b.R(.86,.27,.94,.33,cr)+b.P([[.85,.33],[.9,.37],[.95,.33]],'#7d8a80')+b.R(.03,0,.2,.8,cr);for(const f of[.06,.1,.14])s+=b.R(f,.58,f+.025,.7,'#4a4f56',0);s+=b.C(.115,.74,3,'#fffaf0')+b.P([[.03,.8],[.115,.985],[.2,.8]],sp)+b.R(.112,.985,.118,1,sp,0)+b.R(.004,.24,.026,.34,'#c9b37a')+b.R(0,0,.22,.15,cr)+b.R(-.01,.15,.23,.17,sh);for(const f of[.03,.08,.13,.18])s+=b.R(f,0,f+.012,.15,'#b8ad95',0);return s},
+katedrala:b=>{const sa='#dbcfb4',s2='#c7b694',g1='#2f8f57',g2='#62d18e',rf='#3e4350',wn='#5b5f6b';let s=b.R(.48,0,.78,.34,s2)+b.P([[.48,.34],[.63,.45],[.78,.34]],rf)+b.R(.17,0,.33,.38,sa)+b.P([[.17,.38],[.25,.47],[.33,.38]],sa)+b.C(.25,.28,5,wn)+b.W(.21,0,.29,.14,wn);for(const[a,c] of[[.02,.17],[.33,.48]]){const m=(a+c)/2;s+=b.R(a,0,c,.5,sa)+b.W(m-.03,.28,m+.03,.42,wn)+b.W(m-.025,.08,m+.025,.2,wn)+b.P([[a,.5],[m,.83],[c,.5]],g1)+b.P([[m,.5],[m,.83],[c,.5]],g2,0)+b.R(m-.003,.83,m+.003,.86,g1,0)}return s+b.R(.78,0,.98,.58,sa)+b.W(.85,.28,.91,.44,wn)+b.W(.855,.08,.905,.2,wn)+b.C(.88,.5,3,'#ece1c4')+b.P([[.78,.58],[.88,.985],[.98,.58]],g1)+b.P([[.88,.58],[.88,.985],[.98,.58]],g2,0)+b.R(.877,.985,.883,1,g1,0)},
+saturn:b=>{const w='#f4f4f0',k='#222';return b.P([[.3,0],[.05,0],[.3,.14]],k)+b.P([[.7,0],[.95,0],[.7,.14]],k)+b.R(.3,0,.7,.74,w)+b.R(.3,.08,.7,.13,k,0)+b.R(.3,.42,.7,.47,k,0)+b.R(.3,.62,.7,.66,k,0)+b.P([[.3,.74],[.38,.8],[.62,.8],[.7,.74]],w)+b.R(.38,.8,.62,.88,w)+b.P([[.38,.88],[.5,.96],[.62,.88]],'#d9d9d4')+b.R(.485,.96,.515,1,'#c8362e',0)},
+petr:b=>{const st='#e6dcc6',dm='#8fa39f';let s=b.R(0,0,1,.3,st);for(const f of[.08,.2,.32,.44,.56,.68,.8,.92])s+=b.R(f-.012,.02,f+.012,.26,'#cfc3a8',0);s+=b.P([[0,.3],[.5,.36],[1,.3]],st)+b.R(.25,.32,.75,.52,st)+b.P(arc(.5,.52,.27,.38,14),dm)+b.R(.45,.9,.55,.97,st)+b.R(.493,.97,.507,1,'#c9a04a',0);return s},
+ulm:b=>{const sa='#d3c8b2',s2='#bfb296',wn='#5b5f6b';return b.R(.32,0,1,.3,s2)+b.P([[.32,.3],[.66,.4],[1,.3]],'#4a4f58')+b.R(0,0,.32,.55,sa)+b.W(.1,.3,.22,.48,wn)+b.W(.12,.06,.2,.2,wn)+b.P([[0,.55],[.16,1],[.32,.55]],s2)+b.P([[.16,.55],[.16,1],[.32,.55]],sa,0)+b.P([[0,.55],[.03,.62],[.06,.55]],s2)+b.P([[.26,.55],[.29,.62],[.32,.55]],s2)},
+zizkov:b=>{const c='#cfd4d8',p='#eef2f4';return b.R(.12,0,.34,1,c)+b.R(.39,0,.61,.93,c)+b.R(.66,0,.88,.88,c)+b.R(.04,.6,.96,.7,p)+b.R(.08,.36,.92,.44,p)+b.R(.47,.93,.53,1,'#c8362e',0)},
+eiffel:b=>{const br='#7a5a3c';return b.P([[0,0],[.2,0],[.44,.6],[.37,.6]],br)+b.P([[1,0],[.8,0],[.56,.6],[.63,.6]],br)+b.P(arc(.5,0,.28,.14,10).reverse(),'var(--sky)',0)+b.R(.1,.18,.9,.22,br)+b.R(.3,.44,.7,.47,br)+b.P([[.37,.6],[.63,.6],[.53,.94],[.47,.94]],br)+b.R(.488,.94,.512,1,br,0)},
+starship:b=>{const c='#c9ced2',d='#9aa1a6';return b.R(.25,0,.75,.55,c)+b.R(.25,.53,.75,.56,'#555b60',0)+b.R(.25,.56,.75,.9,c)+b.P([[.25,.9],[.32,.96],[.5,1],[.68,.96],[.75,.9]],c)+b.R(.5,0,.75,.9,'#dde1e4',0)+b.P([[.25,.86],[.08,.8],[.25,.78]],d)+b.P([[.75,.86],[.92,.8],[.75,.78]],d)+b.P([[.25,.62],[.08,.58],[.25,.66]],d)+b.P([[.75,.62],[.92,.58],[.75,.66]],d)+b.R(.18,.5,.25,.53,d,0)+b.R(.75,.5,.82,.53,d,0)},
+vab:b=>{const w='#ebebe6';let s=b.R(0,0,1,1,w)+b.R(.32,0,.48,.9,'#d4d4cd')+b.R(.56,0,.72,.9,'#d4d4cd');for(let i=0;i<7;i++)s+=b.R(.06,.5+i*.04,.26,.52+i*.04,i%2?'#ffffff':'#c8362e',0);return s+b.R(.06,.66,.15,.78,'#2a4d8f',0)+b.R(.82,.1,.92,.5,'#2a4d8f',0)},
+spaceneedle:b=>{const w='#eef0f2',d='#c7ccd1';return b.P([[.28,0],[.38,0],[.47,.62],[.44,.62]],w)+b.P([[.72,0],[.62,0],[.53,.62],[.56,.62]],w)+b.R(.45,.3,.55,.8,d)+b.R(.36,.36,.64,.39,w)+b.P([[.06,.8],[.94,.8],[.76,.86],[.24,.86]],w)+b.P([[.2,.86],[.8,.86],[.62,.9],[.38,.9]],'#d9a441')+b.R(.488,.9,.512,1,d,0)},
+dvojcata:b=>{const c='#b9c0c6',l='#dfe4e8';let s='';for(const[a,c2,t] of[[.02,.44,.96],[.56,.98,.955]]){s+=b.R(a,0,c2,t,c);for(let f=a+.05;f<c2-.02;f+=.07)s+=b.R(f,0,f+.015,t,l,0)}return s+b.R(.225,.96,.235,1,'#8d969d',0)},
+onewtc:b=>b.P([[.15,0],[.85,0],[.85,.12],[.74,.72],[.26,.72],[.15,.12]],'#a6c2d5')+b.P([[.5,0],[.85,0],[.85,.12],[.74,.72],[.5,.72]],'#d0e1ec',0)+b.R(.32,.72,.68,.75,'#8fa9bb')+b.R(.49,.75,.51,1,'#c5ccd1',0),
+burj:b=>{const c='#b5c2ca',l='#dbe3e8';return b.R(.06,0,.94,.22,c)+b.R(.18,.22,.82,.42,c)+b.R(.28,.42,.72,.6,c)+b.R(.36,.6,.64,.74,c)+b.P([[.42,.74],[.5,1],[.58,.74]],c)+b.R(.5,0,.94,.22,l,0)+b.R(.5,.22,.82,.42,l,0)+b.R(.5,.42,.72,.6,l,0)},
+kopecek:b=>b.P([[0,0],[.25,.62],[.75,.62],[1,0]],'#7fae5a')+b.R(.36,.62,.64,.86,'#f1e6cc')+b.R(.3,.62,.4,.98,'#f1e6cc')+b.R(.6,.62,.7,.98,'#f1e6cc')+b.P([[.3,.98],[.35,1],[.4,.98]],'#3f8f5f')+b.P([[.6,.98],[.65,1],[.7,.98]],'#3f8f5f')+b.P(arc(.5,.86,.1,.1,8),'#3f8f5f'),
+rip:b=>b.P(arc(.5,0,.5,.88,16).reverse(),'#6f9a4e')+b.R(.45,.86,.55,.97,'#e8dcc0')+b.P([[.44,.97],[.5,1],[.56,.97]],'#8a4b2b'),
+tabor:b=>b.P(arc(.5,0,.5,1,18).reverse(),'#a7a35a'),
+hostyn:b=>b.P([[0,0],[.3,.8],[.7,.8],[1,0]],'#3f7a44')+b.R(.4,.8,.6,.92,'#f1e6cc')+b.R(.43,.92,.48,1,'#f1e6cc')+b.R(.52,.92,.57,1,'#f1e6cc'),
+olivova:b=>b.P([[0,0],[.15,.7],[.45,.92],[.7,.86],[1,.5],[1,0]],'#9aa25a')+[.2,.35,.55,.75].map(f=>b.C(f,.55,3.5,'#6b7d3a')).join('')+b.R(.43,.92,.5,1,'#f1e6cc'),
+radhost:b=>b.P([[0,0],[.45,1],[1,0]],'#2f6b3a')+b.R(.42,.95,.48,1,'#f1e6cc'),
+lysa:b=>b.P([[0,0],[.48,.96],[.52,.96],[1,0]],'#3f6f44')+b.P([[.36,.72],[.48,.96],[.52,.96],[.64,.72]],'#c9c3a6')+b.R(.495,.96,.505,1,'#c8362e',0),
+snezka:b=>b.P([[0,0],[.4,.9],[.6,.9],[1,0]],'#8a8f86')+b.P([[.3,.68],[.4,.9],[.6,.9],[.7,.68],[.56,.74],[.44,.7]],'#f4f6f8')+b.R(.46,.9,.54,.97,'#d9d2bf')+b.R(.495,.97,.505,1,'#8a8f86',0),
+sinaj:b=>b.P([[0,0],[.18,.55],[.3,.5],[.45,1],[.6,.75],[.75,.82],[1,0]],'#b5653d')+b.P([[.3,.5],[.45,1],[.5,.88],[.4,.55]],'#8f4a2a',0),
+gerlach:b=>b.P([[0,0],[.25,.7],[.35,.6],[.5,1],[.62,.75],[.72,.82],[1,0]],'#7d8288')+b.P([[.4,.8],[.5,1],[.58,.86],[.5,.84]],'#f4f6f8'),
+montblanc:b=>b.P([[0,0],[.2,.55]].concat(arc(.5,.62,.3,.38,12)).concat([[.8,.55],[1,0]]),'#8a9aa8')+b.P(arc(.5,.62,.3,.38,12).reverse(),'#f4f6f8'),
+ararat:b=>b.P([[0,0],[.18,.45],[.28,.5],[1,0]],'#8a7f72')+b.P([[.15,0],[.6,1],[1,0]],'#9a8f80')+b.P([[.48,.76],[.6,1],[.72,.76],[.64,.8],[.56,.78]],'#f4f6f8'),
+kili:b=>b.P([[0,0],[.35,.96],[.65,.96],[1,0]],'#8a7a5a')+b.P([[.28,.76],[.35,.96],[.65,.96],[.72,.76],[.6,.82],[.5,.78],[.4,.82]],'#f4f6f8'),
+everest:b=>b.P([[0,0],[.5,1],[1,0]],'#6f7a86')+b.P([[.3,.6],[.5,1],[.7,.6],[.6,.66],[.5,.58],[.4,.66]],'#f4f6f8')+b.P([[.5,1],[.6,.7],[.5,.5]],'#5a636d',0),
+praded:b=>b.P([[0,0],[.44,.9],[.56,.9],[1,0]],'#5f7d4f')+b.P([[.36,.74],[.44,.9],[.56,.9],[.64,.74],[.54,.78],[.46,.72]],'#f4f6f8')+b.R(.49,.9,.51,1,'#e2e2e2',0)
+};
+const MS=()=>[
+{h:+S.house,n:'Náš dům',i:'img/dum.jpg',d:'dum',a:1.3},
+{h:32,n:'Sloup Nejsvětější Trojice',i:'img/sloup.jpg',d:'sloup',a:.8},
+{h:65,n:'Věž kostela sv. Cyrila a Metoděje v Hejčíně',i:'img/hejcin.jpg',d:'hejcin',a:.78},
+{h:100.65,n:'Věž katedrály sv. Václava',i:'img/katedrala.jpg',d:'katedrala',a:.62},
+{h:110.6,n:'Raketa Saturn V, která vynesla lidi na Měsíc',i:'img/saturn.jpg',d:'saturn',a:.2},
+{h:124.4,n:'Starship, nejvyšší raketa všech dob',i:'img/starship.jpg',d:'starship',a:.15},
+{h:136.57,n:'Bazilika sv. Petra ve Vatikánu',i:'img/petr.jpg',d:'petr',a:1.4},
+{h:160,n:'Montážní hala NASA, kde se skládaly rakety na Měsíc',i:'img/vab.jpg',d:'vab',a:.95},
+{h:161.53,n:'Ulmský dóm, nejvyšší kostel světa',i:'img/ulm.jpg',d:'ulm',a:.6},
+{h:184.4,n:'Space Needle v Seattlu',i:'img/spaceneedle.jpg',d:'spaceneedle',a:.3},
+{h:216,n:'Žižkovský vysílač',i:'img/zizkov.jpg',d:'zizkov',a:.25},
+{h:330,n:'Eiffelova věž',i:'img/eiffel.jpg',d:'eiffel',a:.38},
+{h:417,n:'Dvojčata Světového obchodního centra',i:'img/dvojcata.gif',d:'dvojcata',a:.34},
+{h:541.3,n:'One World Trade Center',i:'img/onewtc.jpg',d:'onewtc',a:.18},
+{h:828,n:'Burdž Chalífa, nejvyšší budova světa',i:'img/burj.jpg',d:'burj',a:.14}
+];
+const L1E=828;
+const MS2=()=>[
+{h:382,n:'Svatý Kopeček u Olomouce',d:'kopecek',a:2.4},
+{h:459,n:'Říp, hora praotce Čecha',d:'rip',a:2.4},
+{h:575,n:'Hora Tábor, místo Proměnění Páně',d:'tabor',a:2.2},
+{h:735,n:'Svatý Hostýn',d:'hostyn',a:2.2},
+{h:818,n:'Olivová hora v Jeruzalémě',d:'olivova',a:2.6},
+{h:1129,n:'Radhošť',d:'radhost',a:2},
+{h:1323,n:'Lysá hora, nejvyšší vrchol Beskyd',d:'lysa',a:2},
+{h:1491,n:'Praděd, nejvyšší hora Moravy',i:'img/praded.jpg',d:'praded',a:2.2},
+{h:1603,n:'Sněžka, nejvyšší hora Česka',d:'snezka',a:1.8},
+{h:2285,n:'Sinaj, hora Desatera',d:'sinaj',a:1.6},
+{h:2655,n:'Gerlachovský štít, nejvyšší vrchol Tater',d:'gerlach',a:1.3},
+{h:4806,n:'Mont Blanc, nejvyšší hora Alp',d:'montblanc',a:1.6},
+{h:5137,n:'Ararat, kde přistála Noemova archa',d:'ararat',a:1.8},
+{h:5895,n:'Kilimandžáro, nejvyšší hora Afriky',d:'kili',a:2.2},
+{h:8849,n:'Mount Everest, nejvyšší hora světa',d:'everest',a:1.3}];
+const HORY=false;
+const lvl=t=>HORY&&t>=L1E?{lv:2,ms:MS2(),m:t-L1E}:{lv:1,ms:MS(),m:t};
+
+let zt=0,zAnim=0;
+function stage(m,ms){let ni=ms.findIndex(x=>x.h>m);if(ni<0)ni=ms.length;
+const nI=Math.min(ni,ms.length-1),lim=ms[nI].h*1.6;let lo=Math.max(0,nI-1),hi=nI;
+while(hi+1<ms.length&&ms[hi+1].h<=lim&&hi-lo<3)hi++;
+while(lo>0&&hi-lo<3)lo--;return[lo,hi]}
+function zRange(){const L=lvl(meters()),ms=L.ms,[lo,hi]=stage(L.m,ms);return[-lo,ms.length-1-hi]}
+function sky(T){
+const L=lvl(T),ms=L.ms,m=L.m,W=360,H=250,base=232,top=22,[lo0,hi0]=stage(m,ms);
+const tR=hi0+Math.max(0,zt),tL=lo0+Math.min(0,zt),hiI=Math.ceil(tR-1e-6),loI=Math.floor(tL+1e-6);
+const st=ms.slice(loI,hiI+1),fl=Math.floor(tR),fr=tR-fl;
+const max=(ms[fl].h+(fr>0?(ms[Math.min(fl+1,ms.length-1)].h-ms[fl].h)*fr:0))*1.08,k=(base-top)/max,y=v=>base-(Math.min(v,max)/max)*(base-top);
+let ws=st.map(x=>Math.max(22,Math.min(130,x.h*k*x.a))),gap=12;
+const tot=ws.reduce((a,b)=>a+b,0)+gap*(ws.length-1),av=W-28;
+if(tot>av){const f=av/tot;ws=ws.map(w=>w*f);gap*=f}
+let x=(W-(ws.reduce((a,b)=>a+b,0)+gap*(ws.length-1)))/2,B='',lb='',px=-99,py=0;
+const many=st.length>5;
+st.forEach((o,i)=>{const w=ws[i],Hp=o.h*k;B+=D[o.d](bl(x,w,Hp,base));const cx=x+w/2;let yy=Math.max(12,y(o.h)-6),show=true;
+if(cx-px<(many?30:40)&&Math.abs(yy-py)<13){if(many)show=false;else yy=py-13}
+if(show){px=cx;py=yy;lb+='<text x="'+cx.toFixed(1)+'" y="'+yy.toFixed(1)+'" text-anchor="middle" fill="var(--soft)" font-family="Inter,sans-serif" font-size="11" font-weight="600">'+esc(fmt(o.h,0))+' m</text>'}x+=w+gap});
+const ly=y(m);
+let g='<circle cx="30" cy="26" r="13" fill="#ffd23f"/><circle cx="30" cy="26" r="19" fill="#ffd23f" opacity=".3"/><g fill="#ffffff" opacity=".85"><ellipse cx="118" cy="30" rx="22" ry="7"/><ellipse cx="131" cy="24" rx="13" ry="8"/><ellipse cx="218" cy="16" rx="17" ry="6"/><ellipse cx="228" cy="12" rx="10" ry="6"/></g><defs><filter id="fd" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope=".62" intercept=".38"/><feFuncG type="linear" slope=".62" intercept=".38"/><feFuncB type="linear" slope=".62" intercept=".38"/></feComponentTransfer></filter><clipPath id="lv"><rect x="0" y="'+ly+'" width="'+W+'" height="'+Math.max(0,base-ly)+'"/></clipPath></defs>';
+g+='<g filter="url(#fd)">'+B+'</g><g clip-path="url(#lv)">'+B+'</g>'+lb;
+g+='<rect x="0" y="'+base+'" width="'+W+'" height="'+(H-base)+'" fill="var(--grass)"/>';
+if(m<=max){g+='<line x1="0" x2="'+W+'" y1="'+ly+'" y2="'+ly+'" stroke="var(--acc)" stroke-width="2.5"/>';const ty=ly<36?ly+18:ly-7;g+='<text x="8" y="'+ty+'" fill="var(--acc)" font-family="Archivo,sans-serif" font-weight="800" font-size="16">'+esc(fmt(m,1))+' m</text>'}
+$('sky').innerHTML=g;
+const [a,b]=zRange();$('zL').disabled=zt<=a+1e-6;$('zR').disabled=zt>=b-1e-6;$('zReset').hidden=Math.abs(zt)<.01;
+$('zInfo').textContent=st.length+' z '+ms.length+' cílů';
+}
+function zTo(t){const [a,b]=zRange();t=Math.max(a,Math.min(b,t));cancelAnimationFrame(zAnim);const s0=zt,t0=performance.now(),dur=matchMedia('(prefers-reduced-motion:reduce)').matches?0:260;
+const step=now=>{const p=dur?Math.min(1,(now-t0)/dur):1,e=1-Math.pow(1-p,3);zt=s0+(t-s0)*e;sky(meters());if(p<1)zAnim=requestAnimationFrame(step)};zAnim=requestAnimationFrame(step)}
+(()=>{const sv=$('sky');let sx=null,sy=0,s0=0,pid=null,mode=0,lx=0,lt=0,v=0,raf=0;
+const draw=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;sky(meters())})};
+const PX=()=>Math.max(24,sv.clientWidth/9);
+sv.addEventListener('pointerdown',e=>{if(e.button>0)return;sx=e.clientX;sy=e.clientY;s0=zt;pid=e.pointerId;mode=0;lx=e.clientX;lt=performance.now();v=0;cancelAnimationFrame(zAnim);try{sv.setPointerCapture(pid)}catch(_){}});
+sv.addEventListener('pointermove',e=>{if(sx===null||e.pointerId!==pid)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+if(!mode&&Math.hypot(dx,dy)>6)mode=Math.abs(dx)>=Math.abs(dy)?1:2;
+if(mode===2){scrollBy(0,-(e.clientY-sy));sy=e.clientY;return}
+if(mode!==1)return;e.preventDefault();
+const now=performance.now(),dt=now-lt;if(dt>0){v=.7*v+.3*(-(e.clientX-lx)/PX())/(dt/1000);lx=e.clientX;lt=now}
+const [a,b]=zRange();zt=Math.max(a-.3,Math.min(b+.3,s0-dx/PX()));draw()});
+const end=e=>{if(sx===null)return;sx=null;try{sv.releasePointerCapture(pid)}catch(_){}if(mode===1){const fling=Math.max(-3,Math.min(3,v*.18));zTo(Math.round(zt+fling))}else if(mode===0){}else{}mode=0};
+sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end);sv.addEventListener('lostpointercapture',end);
+sv.addEventListener('wheel',e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:0;if(!d)return;e.preventDefault();const [a,b]=zRange();zt=Math.max(a,Math.min(b,zt+d/80));draw();clearTimeout(sv._w);sv._w=setTimeout(()=>zTo(Math.round(zt)),150)},{passive:false});
+$('zL').addEventListener('click',()=>zTo(Math.round(zt)-1));
+$('zR').addEventListener('click',()=>zTo(Math.round(zt)+1));
+$('zReset').addEventListener('click',()=>zTo(0));})();
+
+function mini(o){const b=bl(10,80,105,118);return '<svg class="pic" viewBox="0 0 100 125" role="img" aria-label="'+esc(o.n)+'">'+D[o.d](b)+'</svg>'}
+
+function bandSel(){
+const cur=$('eBand').value;
+$('eBand').innerHTML='<option value="0">bez gumy</option>'+S.bands.map(b=>'<option value="'+esc(b.id)+'">'+esc(b.name)+' ('+esc(fmt(b.kg))+' kg)</option>').join('');
+if([...$('eBand').options].some(o=>o.value===cur))$('eBand').value=cur;
+}
+function bandEd(){
+$('bands').innerHTML=S.bands.map(b=>'<div class="bandrow" data-id="'+esc(b.id)+'"><label>Název<input type="text" value="'+esc(b.name)+'" data-k="name" maxlength="30"></label><label>Ubere kg<input type="number" value="'+esc(b.kg)+'" data-k="kg" min="1" max="150" step="1" inputmode="numeric"></label><button type="button" data-rm="1" aria-label="Odebrat gumu">Odebrat</button></div>').join('');
+}
+function hint(){
+const id=$('eBand').value,b=S.bands.find(x=>x.id===id),kg=b?+b.kg:0;
+$('eHint').textContent=kg?'S gumou se jeden shyb počítá jako '+fmt(perRep(kg)*100,0)+' cm (zvedáš '+fmt(Math.max(0,S.kg-kg))+' z '+fmt(S.kg)+' kg).':'Bez gumy je jeden shyb '+fmt(S.step*100,0)+' cm.';
+}
+
+function render(){
+const m=meters(),n=reps(),LV=lvl(m),ms=LV.ms,lm=LV.m;
+$('sM').textContent=fmt(m,1)+' m';
+$('sN').textContent=fmt(n);
+const d=$('eDate').value||today;
+$('sT').textContent=target(d)+'×';
+$('sTl').textContent=week(d)+'. týden, cíl na den';
+const J=S.kg*9.81*m;
+$('sJ').textContent=J>=1e6?fmt(J/1e6,2)+' MJ':fmt(J/1000,1)+' kJ';
+const nx=ms.find(x=>x.h>lm);
+$('next').textContent=(nx?'Do cíle „'+nx.n+'“ zbývá '+fmt(nx.h-lm,1)+' m, tedy '+fmt(Math.ceil((nx.h-lm)/S.step))+' shybů bez gumy.':(HORY?'Stojíš na Everestu! Celý žebříček je pokořený.':'Stojíš na vrcholu Burdž Chalífy! Hotovo? Kdo ví…'));
+const li=(x,mm,lab)=>{const dn=mm>=x.h;return '<li class="'+(dn?'done':'')+(x.d==='burj'?' gold':x.d==='onewtc'?' silver':x.d==='dvojcata'?' bronze':'')+'">'+(x.i?'<img class="pic" src="'+esc(x.i)+'" alt="'+esc(x.n)+'" loading="lazy">':mini(x))+'<div class="tx"><span class="h">'+esc(fmt(x.h,x.h<200?2:0))+' m'+lab+'</span><span class="nm">'+esc(x.n)+'</span><span class="st">'+(dn?'zdoláno':'zbývá '+esc(fmt(Math.ceil((x.h-mm)/S.step)))+' shybů')+'</span></div></li>'};
+$('l2').hidden=!HORY||m<L1E;$('msl2').innerHTML=!HORY||m<L1E?'':MS2().map(x=>li(x,m-L1E,' n. m.')).join('');
+$('msl').innerHTML=MS().map(x=>li(x,m,'')).join('');
+const L=[...S.log].sort((a,b)=>b.d.localeCompare(a.d));
+$('he').hidden=L.length>0;
+$('hl').innerHTML=L.map(e=>'<li><span>'+esc(parse(e.d).toLocaleDateString('cs-CZ',{weekday:'short',day:'numeric',month:'numeric'}))+' · <b>'+esc(e.n)+'×</b> · '+esc(fmt(e.n*perRep(e.b),1))+' m</span>'+(e.b?'<span class="g">'+esc(e.bn||'guma')+' '+esc(fmt(e.b))+' kg</span>':'')+'<button type="button" data-del="'+esc(e.id)+'" aria-label="Smazat zápis">Smazat</button></li>').join('');
+hint();{const[a,b]=zRange();zt=Math.max(a,Math.min(b,zt))}sky(m);
+}
+
+function load(){
+$('eDate').value=today;
+$('sStart').value=S.start;$('sKg').value=S.kg;$('sHouse').value=S.house;$('sStep').value=S.step;
+bandSel();bandEd();
+$('eN').value=target(today);
+render();
+if(!mem)$('msg').textContent='Tenhle prohlížeč neumí zápisy uložit. Zkus otevřít stránku v jiném prohlížeči.';
+}
+
+$('plus').addEventListener('click',()=>{$('eN').value=Math.min(300,(+$('eN').value||0)+1)});
+$('minus').addEventListener('click',()=>{$('eN').value=Math.max(0,(+$('eN').value||0)-1)});
+$('eDate').addEventListener('change',render);
+$('eBand').addEventListener('change',hint);
+$('save').addEventListener('click',()=>{
+const n=Math.round(+$('eN').value),d=$('eDate').value||today;
+if(!(n>0)){$('msg').textContent='Zadej aspoň jeden shyb.';return}
+const band=S.bands.find(x=>x.id===$('eBand').value);
+const before=meters();
+S.log.push({id:Date.now().toString(36),d,n,b:band?+band.kg:0,bn:band?band.name:''});
+save();
+const after=meters();
+const hit=MS().concat((HORY?MS2():[]).map(x=>Object.assign({},x,{h:x.h+L1E}))).filter(x=>before<x.h&&after>=x.h).pop();
+$('msg').textContent=before<L1E&&after>=L1E?(HORY?'Burdž Chalífa je pokořená! Hotovo? Kdo ví… Mrkni dolů na milníky.':'Burdž Chalífa je pokořená! Hotovo? Kdo ví…'):hit?'Hurá! Zdolal jsi: '+hit.n+'!':(n>=target(d)?'Uloženo. Dnešní cíl splněn, výborně!':'Uloženo. Každý shyb se počítá.');
+render();
+});
+$('hl').addEventListener('click',e=>{
+const id=e.target.closest('button')?.dataset.del;if(!id)return;
+const i=S.log.findIndex(x=>x.id===id);if(i<0)return;
+undoItem=S.log.splice(i,1)[0];save();$('undo').hidden=false;render();
+});
+$('undo').addEventListener('click',()=>{if(undoItem){S.log.push(undoItem);undoItem=null;save();render()}$('undo').hidden=true});
+for(const [id,key,min,max] of [['sKg','kg',30,200],['sHouse','house',3,30],['sStep','step',0.3,0.8]])
+$(id).addEventListener('change',()=>{const v=+$(id).value;if(v>=min&&v<=max){S[key]=v;save();render()}});
+$('sStart').addEventListener('change',()=>{if($('sStart').value){S.start=$('sStart').value;save();render()}});
+$('bands').addEventListener('change',e=>{
+const row=e.target.closest('.bandrow');if(!row)return;const b=S.bands.find(x=>x.id===row.dataset.id);if(!b)return;
+const k=e.target.dataset.k;if(k==='name')b.name=e.target.value.trim()||'Guma';if(k==='kg'){const v=Math.round(+e.target.value);if(v>=1&&v<=150)b.kg=v}
+save();bandSel();render();
+});
+$('bands').addEventListener('click',e=>{
+if(!e.target.dataset.rm)return;const row=e.target.closest('.bandrow');S.bands=S.bands.filter(x=>x.id!==row.dataset.id);save();bandEd();bandSel();render();
+});
+$('addBand').addEventListener('click',()=>{S.bands.push({id:'b'+Date.now().toString(36),name:'Guma '+(S.bands.length+1),kg:20});save();bandEd();bandSel();});
+$('copy').addEventListener('click',async()=>{
+const t='SHYBY:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+$('bk').value=t;
+try{await navigator.clipboard.writeText(t);$('bmsg').textContent='Záloha je zkopírovaná. Vlož ji třeba do zprávy.'}catch(e){$('bmsg').textContent='Zálohu označ v poli níže a zkopíruj ručně.'}
+});
+{let wq=0;const wb=$('wipe');wb.addEventListener('click',()=>{if(!wq){wq=1;wb.textContent='Opravdu smazat vše? Klepni znovu';setTimeout(()=>{wq=0;wb.textContent='Začít od nuly'},4000);return}wq=0;wb.textContent='Začít od nuly';S.log=[];save();load();$('bmsg').textContent='Hotovo, všechny zápisy jsou smazané a začíná se od nuly.'})}
+$('restore').addEventListener('click',()=>{
+try{const t=$('bk').value.trim().replace(/^SHYBY:/,'');const d=JSON.parse(decodeURIComponent(escape(atob(t))));
+if(!d||!Array.isArray(d.log))throw 0;
+S={start:/^\d{4}-\d{2}-\d{2}$/.test(d.start)?d.start:DEF.start,kg:+d.kg||90,house:+d.house||8,step:+d.step||0.5,
+bands:Array.isArray(d.bands)?d.bands.map(b=>({id:String(b.id||Math.random().toString(36).slice(2)),name:String(b.name||'Guma').slice(0,30),kg:Math.max(1,Math.min(150,Math.round(+b.kg||20)))})):DEF.bands,
+log:d.log.filter(e=>e&&/^\d{4}-\d{2}-\d{2}$/.test(e.d)).map(e=>({id:String(e.id||Math.random().toString(36).slice(2)),d:e.d,n:Math.max(0,Math.round(+e.n||0)),b:Math.max(0,+e.b||0),bn:String(e.bn||'').slice(0,30)}))};
+save();load();$('bmsg').textContent='Obnoveno: '+S.log.length+' zápisů.';
+}catch(e){$('bmsg').textContent='Tenhle text nevypadá jako záloha.'}
+});
+load();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#eDate,#eN').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>

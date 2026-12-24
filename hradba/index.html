@@ -66,7 +66,6 @@ input,select,textarea{border:1.5px solid var(--line);border-radius:10px;backgrou
 <li>Nepřítel tě každý den zatlačí zpátky. Každý meč obtížnosti znamená 5 metrů denně: ⚔ 5 m, ⚔⚔ 10 m, ⚔⚔⚔ 15 m…</li>
 <li>Jeho tlak se odečte až na konci dne, dnešní kliky máš celé k dobru.</li>
 <li>Dotlačíš ho do cíle a vyhraješ. Zatlačí tě k táboru a prohraješ, bitvu ale můžeš kdykoliv zkusit znovu.</li>
-<li>Klik z kolen se počítá jako 0,75 klasického, klik o lavičku jako 0,65.</li>
 <li>Vyhraj všechny bitvy jednoho tažení a získáš jeho trofej. Čína se odemkne, až získáš 3 trofeje.</li>
 <li>Zápisy jsou jen v tomhle telefonu, občas si udělej zálohu (dole na stránce).</li>
 </ul></details>
@@ -96,7 +95,6 @@ input,select,textarea{border:1.5px solid var(--line);border-radius:10px;backgrou
 <div class="row">
 <label class="lab" for="eDate">Den<input type="date" id="eDate"></label>
 <div class="count"><button type="button" id="minus" aria-label="O jeden méně">−</button><input type="number" id="eN" min="0" max="500" value="20" inputmode="numeric" aria-label="Počet kliků"><button type="button" id="plus" aria-label="O jeden víc">+</button></div>
-<label class="lab" for="eT">Druh<select id="eT"></select></label>
 </div>
 
 <div class="row" style="margin-top:12px"><button type="button" class="primary" id="save">Uložit kliky</button></div>
@@ -207,22 +205,22 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=(n,d=0)=>Number(n).toLocaleString('cs-CZ',{maximumFractionDigits:d});
 const STEP=0.5;
 const TYPES=[['k','klasický',1],['z','z kolen',.75],['l','o lavičku',.65]];
-const tf=t=>(TYPES.find(x=>x[0]===t)||TYPES[0])[2];
+const tf=()=>1;
 const LEN=[0,40,80,120,160,200],PW=[0,.5,1,1.5,2,2.5];/* počet mečů = desítky kliků nepřítele za den */
 
 /* bitvy: ms = [podíl délky, název, ikona] */
 const B=[
-{id:'termopyly',ps:'persian',es:'hoplite',n:'Thermopyly',y:'480 př. n. l.',m:'eu',lat:38.8,lon:22.54,dif:3,me:'Peršané krále Xerxa',en:'Řekové a Sparťané krále Leónida',pc:'#7b3fa0',ec:'#c0392b',t:'#c9b77d',
-ms:[[.25,'Úzká pobřežní soutěska','pass'],[.5,'Fócká zeď','wall'],[.75,'Horská stezka Anopaia','hill'],[1,'Pahorek Kolónos','hill']],
-h:'Asi sedm tisíc Řeků tři dny drželo úzký průchod mezi horami a mořem proti obrovské perské armádě. Pak místní muž ukázal Peršanům horskou stezku do týla Řeků. Leónidás se svými Sparťany a spojenci zůstal a padl.',f:'Řecké falangy se v boji doslova přetlačovaly štíty proti štítům. Řekové tomu říkali othismos, „tlačenice“. Přesně to teď děláš ty.'},
+{id:'termopyly',ps:'hoplite',es:'persian',n:'Thermopyly',y:'480 př. n. l.',m:'eu',lat:38.8,lon:22.54,dif:3,me:'Řekové a Sparťané krále Leónida',en:'Peršané krále Xerxa',pc:'#7b3fa0',ec:'#c0392b',t:'#c9b77d',
+ms:[[.25,'Ven z úzké soutěsky','pass'],[.5,'Perská garda Nesmrtelných','camp'],[.75,'Pobřeží u Malijského zálivu','sea'],[1,'Xerxův tábor','tent']],
+h:'Asi sedm tisíc Řeků tři dny drželo úzký průchod mezi horami a mořem proti obrovské perské armádě. Pak místní muž ukázal Peršanům horskou stezku do týla Řeků. Leónidás se svými Sparťany a spojenci zůstal a padl. Historicky Řekové prohráli, ty můžeš Peršany zatlačit zpátky.',f:'Řecké falangy se v boji doslova přetlačovaly štíty proti štítům. Řekové tomu říkali othismos, „tlačenice“. Přesně to teď děláš ty.'},
 {id:'kanny',ps:'legion',es:'punic',n:'Kanny',y:'216 př. n. l.',m:'eu',lat:41.31,lon:16.13,dif:5,me:'Římské legie',en:'Hannibalova armáda',pc:'#b22222',ec:'#3c6e8f',t:'#cdbb84',
 ms:[[.25,'Břeh řeky Aufidus','river'],[.5,'Prašná pláň','field'],[.75,'Galští a hispánští pěšáci','camp'],[1,'Kartáginská jízda','tent']],
 h:'Hannibal nechal střed své linie ustupovat, až se Římané vklínili dovnitř. Pak je z boků sevřela africká pěchota a zezadu jízda. Kanny jsou dodnes nejslavnějším obklíčením v dějinách.',f:'Podle Livia foukal ten den horký vítr a hnal Římanům prach do očí.'},
 {id:'zama',ps:'legion',es:'punic',n:'Zama',y:'202 př. n. l.',m:'eu',lat:36.3,lon:9.4,dif:2,me:'Scipio a římské legie',en:'Hannibal a jeho sloni',pc:'#b22222',ec:'#3c6e8f',t:'#d8bf86',
 ms:[[.2,'Útok válečných slonů','elephant'],[.45,'Uličky mezi manipuly','camp'],[.75,'Hannibalovi veteráni z Itálie','tent'],[1,'Návrat Massinissovy jízdy','field']],
 h:'Scipio poprvé porazil Hannibala na africké půdě a ukončil druhou punskou válku. Na slony vymyslel trik: nechal mezi oddíly volné uličky, kterými rozběsnění sloni proběhli bez škody.',f:'Hannibal měl u Zamy přes 80 válečných slonů.'},
-{id:'alesie',ps:'gaul',es:'legion',n:'Alesie',y:'52 př. n. l.',m:'eu',lat:47.54,lon:4.5,dif:3,me:'Galové Vercingetoriga',en:'Caesarovy legie',pc:'#2e7d4f',ec:'#b22222',t:'#9fb86a',
-ms:[[.2,'Jámy s kůly zvané lilie','stakes'],[.45,'Příkopy s vodou','river'],[.75,'Římský val s věžemi','wall'],[1,'Prolomené obležení','camp']],
+{id:'alesie',ps:'legion',es:'gaul',n:'Alesie',y:'52 př. n. l.',m:'eu',lat:47.54,lon:4.5,dif:3,me:'Caesarovy legie',en:'Galové Vercingetoriga a jejich pomocná armáda',pc:'#2e7d4f',ec:'#b22222',t:'#9fb86a',
+ms:[[.2,'Galská pomocná armáda odražena','camp'],[.45,'Pláň pod hradištěm','field'],[.75,'Hradby Alesie','wall'],[1,'Vercingetorix skládá zbraně','flag']],
 h:'Caesar obklíčil Vercingetoriga v hradišti Alesie dvěma prstenci opevnění, jedním dovnitř a druhým ven proti galské pomocné armádě. Galové útočili zevnitř i zvenku, ale valy vydržely a Vercingetorix se vzdal.',f:'Římané jámám se zahrocenými kůly říkali lilie, protože shora vypadaly jako květy. Popsal je sám Caesar.'},
 {id:'teutoburg',ps:'legion',es:'german',n:'Teutoburský les',y:'9 n. l.',m:'eu',lat:52.41,lon:8.13,dif:3,me:'Varovy legie',en:'Germáni náčelníka Arminia',pc:'#b22222',ec:'#6b4f2a',t:'#5f8a4a',
 ms:[[.25,'Bažiny','marsh'],[.5,'Hustý les','forest'],[.75,'Úzká cesta pod kopcem','hill'],[1,'Germánský val z drnů','wall']],
@@ -308,12 +306,12 @@ h:'Křižáci opustili prameny a v létě táhli bez vody přes vyprahlou ploši
 {id:'arsuf',ps:'crusader',es:'saracen',n:'Arsuf',y:'1191',m:'eu',lat:32.2,lon:34.82,dif:2,me:'Richard Lví srdce',en:'Saladinova armáda',pc:'#c0392b',ec:'#e0b030',t:'#cdbb84',
 ms:[[.3,'Pochod podél pobřeží','sea'],[.65,'Les u Arsufu','forest'],[1,'Sady a zahrady Arsufu','tree']],
 h:'Richard vedl křižáky v sevřené koloně podél moře a Saladinovi lučištníci je celé dny obtěžovali. U Arsufu johanité nevydrželi a zaútočili dřív, Richard ale útok strhl do velkého vítězství.',f:'Pěšáci v plstěných kabátcích měli prý z tureckých šípů trčících ze zad vzhled ježků, a pochodovali dál.'},
-{id:'cudske',ps:'rus',es:'teutonic',n:'Čudské jezero',y:'1242',m:'eu',lat:58.7,lon:27.4,dif:1,me:'Novgorodci Alexandra Něvského',en:'Livonští rytíři Řádu',pc:'#c0392b',ec:'#eeeeee',t:'#e8eef2',
-ms:[[.3,'Břeh jezera','field'],[.6,'Zamrzlá hladina','ice'],[.85,'Havraní kámen','stone'],[1,'Protější břeh','forest']],
-h:'Na zamrzlém jezeře porazil novgorodský kníže Alexandr Něvský vojsko livonské větve německých rytířů a zastavil jejich tažení na východ.',f:'Slavná scéna, jak se pod rytíři prolomí led, pochází hlavně z filmu Sergeje Ejzenštejna z roku 1938. Kroniky o ní mlčí.'},
-{id:'grunwald',ps:'knight',es:'teutonic',n:'Grunwald',y:'1410',m:'eu',lat:53.48,lon:20.12,dif:2,me:'Poláci a Litevci',en:'Řád německých rytířů',pc:'#c0392b',ec:'#eeeeee',t:'#8fb062',
-ms:[[.25,'Lesy','forest'],[.5,'Vesnice Grunwald a Stębark','city'],[.75,'Pahorky','hill'],[1,'Ležení Řádu','tent']],
-h:'Jedna z největších bitev středověké Evropy. Polsko-litevské vojsko krále Vladislava Jagella porazilo Řád německých rytířů a velmistr Ulrich von Jungingen padl.',f:'Před bitvou poslal velmistr králi dva meče s posměškem, ať mu pomohou do boje. Meče se staly polskými korunovačními klenoty.'},
+{id:'cudske',ps:'teutonic',es:'rus',n:'Čudské jezero',y:'1242',m:'eu',lat:58.7,lon:27.4,dif:1,me:'Livonští rytíři Řádu',en:'Novgorodci Alexandra Něvského',pc:'#c0392b',ec:'#eeeeee',t:'#e8eef2',
+ms:[[.3,'Zamrzlá hladina','ice'],[.6,'Havraní kámen','stone'],[.85,'Novgorodský břeh','field'],[1,'Cesta na Novgorod','forest']],
+h:'Na zamrzlém jezeře porazil novgorodský kníže Alexandr Něvský vojsko livonské větve německých rytířů a zastavil jejich tažení na východ. Historicky rytíři prohráli, ty to můžeš otočit.',f:'Slavná scéna, jak se pod rytíři prolomí led, pochází hlavně z filmu Sergeje Ejzenštejna z roku 1938. Kroniky o ní mlčí.'},
+{id:'grunwald',ps:'teutonic',es:'knight',n:'Grunwald',y:'1410',m:'eu',lat:53.48,lon:20.12,dif:2,me:'Řád německých rytířů',en:'Poláci a Litevci krále Vladislava Jagella',pc:'#c0392b',ec:'#eeeeee',t:'#8fb062',
+ms:[[.25,'Litevská jízda na útěku','field'],[.5,'Vesnice Grunwald a Stębark','city'],[.75,'Lesy','forest'],[1,'Ležení krále Jagella','tent']],
+h:'Jedna z největších bitev středověké Evropy. Polsko-litevské vojsko krále Vladislava Jagella porazilo Řád německých rytířů a velmistr Ulrich von Jungingen padl. Historicky Řád prohrál, ty můžeš dějiny přepsat.',f:'Před bitvou poslal velmistr králi dva meče s posměškem, ať mu pomohou do boje. Meče se staly polskými korunovačními klenoty.'},
 {id:'bouvines',ps:'knight',es:'knight',n:'Bouvines',y:'1214',m:'eu',lat:50.58,lon:3.22,dif:2,me:'Francouzi krále Filipa II. Augusta',en:'Císař Ota IV. a spojenci',pc:'#2b5aa8',ec:'#333333',t:'#8fb062',
 ms:[[.3,'Most přes Marque','bridge'],[.65,'Široká pláň','field'],[1,'Císařská orlice na voze','flag']],
 h:'Filip II. porazil koalici císaře Oty IV., anglického krále Jana a vlámských hrabat. Francie se stala nejsilnějším královstvím západní Evropy.',f:'Ota měl na voze vztyčenou zlatou orlici. Francouzi ji ukořistili a polámanou ukázali králi.'},
@@ -510,7 +508,7 @@ const W=360,G=150,s=sim(),sv=$('scene');
 if(!s){
 let g=`<rect width="${W}" height="190" fill="#2a6a64"/><rect y="${G}" width="${W}" height="40" fill="#6f8f4e"/>`+wall(120,'#2b5aa8',1,4,'saxon')+wall(250,'#c0392b',-1,4,'viking')+`<text x="180" y="40" text-anchor="middle" fill="#f3efe2" font-family="Cinzel,serif" font-weight="800" font-size="16">Vyber si bitvu na mapě</text>`;
 sv.innerHTML=g;$('bt').textContent='';$('giveup').hidden=true;
-$('task').innerHTML='Vyber si bitvu na mapě dole.';return}
+$('task').innerHTML='';$('task').hidden=true;return}
 const {b,pos}=s,x0=34,x1=W-24,X=v=>x0+(v+b.buf)/(b.L+b.buf)*(x1-x0);
 let g=`<rect width="${W}" height="190" fill="#bfe1f0"/><rect y="${G}" width="${W}" height="40" fill="${b.t}"/>`;
 g+=`<path d="M${X(0)} ${G}v-40" stroke="#ffffff" stroke-dasharray="3 3" stroke-width="1.2"/><text x="${X(0)+3}" y="${G-32}" fill="#3b4a46" font-size="9" font-family="Inter,sans-serif">start</text>`;
@@ -522,7 +520,7 @@ g+=`<text x="${Math.min(W-60,Math.max(40,fx))}" y="22" text-anchor="middle" fill
 sv.innerHTML=g;
 $('bt').textContent=b.n+' · '+b.y;$('giveup').hidden=false;
 const need=Math.ceil(ENEMY*b.pw/STEP),done=S.log.filter(e=>e.d===today&&counts(e)).reduce((a,e)=>a+e.n*tf(e.t),0),nx=b.ms.find(m=>m[0]*b.L>pos);
-$('task').innerHTML='Nepřítel dnes postoupí o <b>'+esc(fmt(ENEMY*b.pw,1))+' m</b> · ty jsi zatlačil <b>'+esc(fmt(done*STEP,1))+' m</b>'+(done>=need?' ✓':'');
+$('task').hidden=false;$('task').innerHTML='Nepřítel dnes postoupí o <b>'+esc(fmt(ENEMY*b.pw,1))+' m</b> · ty jsi zatlačil <b>'+esc(fmt(done*STEP,1))+' m</b>'+(done>=need?' ✓':'');
 }
 
 /* mapa */
@@ -571,6 +569,7 @@ const sk='#e9c9a3',ol='stroke="#2b2622" stroke-width="1.5"',he=A.he==='great'?'n
 let g=`<path d="M34 190Q40 138 100 130Q160 138 166 190Z" fill="#2b5aa8" ${ol}/>`;
 if(A.wp==='musket')g+=`<path d="M60 142L140 190M140 142L60 190" stroke="#f3efe2" stroke-width="7"/><path d="M100 132v58" stroke="#1f437f" stroke-width="2"/>`;
 else if(A.em==='cross')g+=`<path d="M100 140v50M80 160h40" stroke="#fff" stroke-width="9"/>`;
+else if(A.em==='bcross')g+=`<path d="M100 140v48M78 162h44" stroke="#fff" stroke-width="14"/><path d="M100 140v48M78 162h44" stroke="#111" stroke-width="9"/>`;
 else if(A.em==='chirho')g+=`<path d="M100 186v-44h9a9 9 0 0 1 0 18h-9M86 150l28 22M114 150l-28 22" fill="none" stroke="#e8b63a" stroke-width="5"/>`;
 else if(A.em==='chalice')g+=`<path d="M86 146q14 22 28 0zM100 160v14M90 176h20" fill="#e8b63a" stroke="#e8b63a" stroke-width="4"/>`;
 else g+=`<path d="M100 132V190" stroke="#e8b63a" stroke-width="6"/><path d="M62 150l18 8M138 150l-18 8" stroke="#1f437f" stroke-width="3"/>`;
@@ -614,11 +613,10 @@ $('sW').textContent=fmt(Object.values(S.res).filter(r=>r.st==='won').length);
 $('sS').textContent=fmt(streak());
 $('sJ').textContent=fmt(S.log.reduce((a,e)=>a+e.n*tf(e.t),0)*.64*S.kg*9.81*.3/1000);
 const L=[...S.log].sort((a,b)=>b.d.localeCompare(a.d));$('he').hidden=L.length>0;
-$('hl').innerHTML=L.map(e=>'<li><span>'+esc(parse(e.d).toLocaleDateString('cs-CZ',{weekday:'short',day:'numeric',month:'numeric'}))+' · <b>'+esc(e.n)+'×</b> '+esc((TYPES.find(t=>t[0]===e.t)||TYPES[0])[1])+'</span><button type="button" data-del="'+esc(e.id)+'" aria-label="Smazat zápis">Smazat</button></li>').join('');
+$('hl').innerHTML=L.map(e=>'<li><span>'+esc(parse(e.d).toLocaleDateString('cs-CZ',{weekday:'short',day:'numeric',month:'numeric'}))+' · <b>'+esc(e.n)+'</b> kliků</span><button type="button" data-del="'+esc(e.id)+'" aria-label="Smazat zápis">Smazat</button></li>').join('');
 scene();map();trophies()}
 
 function load(){
-$('eT').innerHTML=TYPES.map(t=>'<option value="'+t[0]+'">'+t[1]+'</option>').join('');
 $('eDate').value=today;$('sKg').value=S.kg;
 render();if(!mem)$('msg').textContent='Tenhle prohlížeč neumí zápisy uložit. Zkus stránku otevřít v Chromu.'}
 
@@ -629,7 +627,7 @@ const n=Math.round(+$('eN').value),d=$('eDate').value||today;
 if(!(n>0)){$('msg').textContent='Zadej aspoň jeden klik.';return}
 if(d>today){$('msg').textContent='Do budoucna zapisovat nejde.';return}
 const before=sim();
-S.log.push({id:Date.now().toString(36),ts:Date.now(),d,n,t:$('eT').value});save();
+S.log.push({id:Date.now().toString(36),ts:Date.now(),d,n,t:'k'});save();
 const after=sim();
 let m='Uloženo.';if(after&&before&&!after.res){const hit=after.b.ms.filter(x=>before.pos<x[0]*after.b.L&&after.pos>=x[0]*after.b.L).pop();if(hit)m='Hurá! Zatlačil jsi je až: '+hit[1]+'!';else if(S.cur&&d<S.cur.d0)m='Uloženo. Ten den byl ještě před začátkem bitvy, do ní se nepočítá.'}
 $('msg').textContent=m;render()});
@@ -661,7 +659,7 @@ const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/e
 sc.onload=()=>{try{if(buildWorld())map()}catch(e){}};document.body.appendChild(sc);
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#eDate,#eN,#eT').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#eDate,#eN').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>
